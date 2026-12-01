@@ -21,73 +21,163 @@
     }
 
     .pearl-gradient {
-      background: linear-gradient(135deg, #FFFFFF 0%, #FFF5F7 50%, #F9F6F0 100%);
+      background: linear-gradient(135deg, #FFFFFF 0%, #FDF4F6 50%, #F9F5F2 100%);
     }
 
     .pearl-card {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(14px);
-      border: 1px solid rgba(244, 203, 214, 0.5);
-      box-shadow: 0 10px 30px -10px rgba(230, 180, 195, 0.22);
+      border: 1px solid rgba(224, 182, 195, 0.45);
+      box-shadow: 0 10px 32px -12px rgba(196, 138, 156, 0.2);
     }
 
     .pearl-badge {
-      background: linear-gradient(120deg, #FFFFFF, #FFE4EC);
-      border: 1px solid #FAD2E1;
+      background: linear-gradient(120deg, #FFFFFF, #FBECEF);
+      border: 1px solid #EBC6D2;
+    }
+
+    .btn-dusty-rose {
+      background: linear-gradient(135deg, #D99CAB 0%, #C98698 55%, #BC7689 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 20px -6px rgba(188, 118, 137, 0.5);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .btn-dusty-rose:hover {
+      background: linear-gradient(135deg, #D08FA0 0%, #BE798C 55%, #B0697D 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px -6px rgba(188, 118, 137, 0.6);
     }
 
     .shimmer-text {
-      background: linear-gradient(90deg, #6B4E57 0%, #D8829D 50%, #6B4E57 100%);
+      background: linear-gradient(90deg, #5C3E4A 0%, #C47B91 50%, #5C3E4A 100%);
+      background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      animation: subtleShimmer 7s ease-in-out infinite;
+    }
+
+    @keyframes subtleShimmer {
+      0%, 100% { background-position: 0% center; }
+      50% { background-position: 100% center; }
     }
 
     .photo-card {
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .photo-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 14px 30px -8px rgba(234, 169, 188, 0.4);
+      box-shadow: 0 16px 32px -10px rgba(198, 134, 152, 0.35);
+    }
+
+    /* Mjuka skroll-animationer */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 80ms; }
+    .reveal-delay-2 { transition-delay: 160ms; }
+    .reveal-delay-3 { transition-delay: 240ms; }
+
+    /* Mobilmeny */
+    #mobileMenu {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
+    }
+    #mobileMenu.is-open {
+      max-height: 420px;
+      opacity: 1;
+    }
+
+    /* Tillbaka upp-knapp */
+    #backToTop {
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    #backToTop.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .shimmer-text { animation: none; }
     }
   </style>
 </head>
-<body class="bg-[#FAF7F7] text-[#4A4045] antialiased selection:bg-[#FAD2E1] selection:text-[#633346]">
+<body class="bg-[#FAF7F7] text-[#4A4045] antialiased selection:bg-[#EBC6D2] selection:text-[#542C3A]">
 
   <!-- Topp-notis -->
-  <div class="bg-gradient-to-r from-[#FFF0F4] via-[#FFFFFF] to-[#FFF0F4] text-center py-2 text-xs font-medium tracking-widest uppercase border-b border-[#F7D8E2] text-[#8C5D6F]">
+  <div class="bg-gradient-to-r from-[#F9EDF0] via-[#FFFFFF] to-[#F9EDF0] text-center py-2 px-4 text-xs font-medium tracking-widest uppercase border-b border-[#EDD3DC] text-[#845968]">
     ✦ Server: Air Star • Grundad Mars 2026 • 18+ Vuxenklubb (~17 medlemmar) ✦
   </div>
 
-  <!-- Huvudnavigering med luftig och elegant layout -->
-  <header class="sticky top-0 z-40 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#F3E2E6] transition-all">
-    <div class="max-w-7xl mx-auto px-6 lg:px-12 h-24 flex items-center justify-between gap-8">
+  <!-- Huvudnavigering med luftig och elegant layout + mobilmeny -->
+  <header id="siteHeader" class="sticky top-0 z-40 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#EFE0E5] transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-12 h-20 md:h-24 flex items-center justify-between gap-4 md:gap-8">
       
       <!-- Logo: Bara den rena hästen (större och helt utan kantig ram) -->
-      <a href="#" class="flex items-center gap-3.5 group shrink-0">
-        <img src="horse-logo.png" alt="Ice Pearls Hästikon" class="h-14 md:h-16 w-auto object-contain group-hover:scale-105 transition-transform">
+      <a href="#" class="flex items-center gap-3 sm:gap-3.5 group shrink-0">
+        <img src="horse-logo.png" alt="Ice Pearls Hästikon" class="h-12 sm:h-14 md:h-16 w-auto object-contain group-hover:scale-105 transition-transform">
         <div>
           <span class="font-serif-elegant text-2xl md:text-3xl tracking-wider font-semibold uppercase text-[#543843] block leading-none">Ice Pearls</span>
-          <span class="text-[10px] tracking-[0.28em] text-[#A27B8B] uppercase font-medium mt-1 block">Star Stable Klubb</span>
+          <span class="text-[10px] tracking-[0.28em] text-[#9A7484] uppercase font-medium mt-1 block">Star Stable Klubb</span>
         </div>
       </a>
 
-      <!-- Meny med gott om luft och utrymme -->
+      <!-- Meny desktop -->
       <nav class="hidden md:flex items-center gap-7 lg:gap-9 text-sm font-medium text-[#654D58]">
-        <a href="#om-oss" class="hover:text-[#D87D9A] transition-colors py-1">Om klubben</a>
-        <a href="#galleri" class="hover:text-[#D87D9A] transition-colors py-1">Bilder</a>
-        <a href="#roller" class="hover:text-[#D87D9A] transition-colors py-1">Roller</a>
-        <a href="#ledning" class="hover:text-[#D87D9A] transition-colors py-1">Ledning</a>
-        <a href="#medlemmar" class="hover:text-[#D87D9A] transition-colors py-1">Medlemmar</a>
-        <a href="#klubboutfit" class="hover:text-[#D87D9A] transition-colors py-1">Klubboutfit</a>
+        <a href="#om-oss" class="hover:text-[#BD7589] transition-colors py-1">Om klubben</a>
+        <a href="#galleri" class="hover:text-[#BD7589] transition-colors py-1">Bilder</a>
+        <a href="#roller" class="hover:text-[#BD7589] transition-colors py-1">Roller</a>
+        <a href="#ledning" class="hover:text-[#BD7589] transition-colors py-1">Ledning</a>
+        <a href="#medlemmar" class="hover:text-[#BD7589] transition-colors py-1">Medlemmar</a>
+        <a href="#klubboutfit" class="hover:text-[#BD7589] transition-colors py-1">Klubboutfit</a>
       </nav>
 
-      <!-- Ansök-knapp -->
-      <div class="flex items-center shrink-0">
-        <a href="#ansok" class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-gradient-to-r from-[#FAD2E1] to-[#F7B6CD] text-[#522938] text-xs font-semibold tracking-wider uppercase shadow-sm hover:opacity-95 hover:shadow-md transition-all">
+      <!-- Ansök-knapp + Mobilmeny-knapp -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="#ansok" class="hidden sm:inline-flex items-center gap-2 px-6 md:px-7 py-2.5 md:py-3 rounded-full btn-dusty-rose text-xs font-semibold tracking-wider uppercase">
           <span>Bli medlem</span>
           <span>→</span>
         </a>
+
+        <!-- Hamburgermeny för mobil -->
+        <button id="mobileMenuBtn" type="button" onclick="toggleMobileMenu()" aria-label="Öppna meny" aria-expanded="false" class="md:hidden w-11 h-11 rounded-full bg-[#FDF5F7] border border-[#EBCBD6] text-[#6B4A57] flex items-center justify-center hover:bg-[#F8E7EC] transition-colors">
+          <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6l-12 12"/>
+          </svg>
+        </button>
       </div>
+    </div>
+
+    <!-- Mobilmeny Dropdown -->
+    <div id="mobileMenu" class="md:hidden bg-white/98 backdrop-blur-md border-t border-[#F3E2E8] px-6">
+      <nav class="py-5 flex flex-col gap-1 text-sm font-medium text-[#5E4550]">
+        <a href="#om-oss" onclick="closeMobileMenu()" class="py-2.5 px-3 rounded-xl hover:bg-[#FDF3F6] hover:text-[#B86E83] transition-colors">Om klubben</a>
+        <a href="#galleri" onclick="closeMobileMenu()" class="py-2.5 px-3 rounded-xl hover:bg-[#FDF3F6] hover:text-[#B86E83] transition-colors">Bilder</a>
+        <a href="#roller" onclick="closeMobileMenu()" class="py-2.5 px-3 rounded-xl hover:bg-[#FDF3F6] hover:text-[#B86E83] transition-colors">Roller & Mästare</a>
+        <a href="#ledning" onclick="closeMobileMenu()" class="py-2.5 px-3 rounded-xl hover:bg-[#FDF3F6] hover:text-[#B86E83] transition-colors">Ledning</a>
+        <a href="#medlemmar" onclick="closeMobileMenu()" class="py-2.5 px-3 rounded-xl hover:bg-[#FDF3F6] hover:text-[#B86E83] transition-colors">Medlemmar</a>
+        <a href="#klubboutfit" onclick="closeMobileMenu()" class="py-2.5 px-3 rounded-xl hover:bg-[#FDF3F6] hover:text-[#B86E83] transition-colors">Klubboutfit</a>
+        <div class="pt-3 mt-2 border-t border-[#F4E3E9]">
+          <a href="#ansok" onclick="closeMobileMenu()" class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full btn-dusty-rose text-xs font-semibold tracking-wider uppercase">
+            <span>Bli medlem ✨</span>
+          </a>
+        </div>
+      </nav>
     </div>
   </header>
 
@@ -112,28 +202,28 @@
       </p>
 
       <div class="flex flex-wrap items-center justify-center gap-4 mb-12">
-        <a href="#ansok" class="px-8 py-3.5 rounded-full bg-[#EAA9BC] hover:bg-[#E397AC] text-white text-xs font-semibold tracking-wider uppercase shadow-sm hover:shadow-md transition-all">
+        <a href="#ansok" class="px-8 py-3.5 rounded-full btn-dusty-rose text-xs font-semibold tracking-wider uppercase">
           Skicka intresseanmälan ✨
         </a>
-        <a href="#galleri" class="px-8 py-3.5 rounded-full bg-white hover:bg-[#FFF5F8] text-[#694F5B] border border-[#F2D1DC] text-xs font-semibold tracking-wider uppercase transition-all shadow-sm">
+        <a href="#galleri" class="px-8 py-3.5 rounded-full bg-white hover:bg-[#FDF5F7] text-[#694F5B] border border-[#EBCAD5] text-xs font-semibold tracking-wider uppercase transition-all shadow-sm hover:-translate-y-0.5">
           Se våra bilder
         </a>
       </div>
 
       <!-- Hero Bild-ram: Rosa picknick & häng -->
-      <div class="relative max-w-3xl mx-auto rounded-3xl p-2.5 bg-white border border-[#F5D4E0] shadow-xl mb-12 overflow-hidden group">
+      <div class="reveal relative max-w-3xl mx-auto rounded-3xl p-2.5 bg-white border border-[#EED2DC] shadow-xl mb-12 overflow-hidden group">
         <img src="images/gallery-3.jpg" alt="Ice Pearls gemensam picknick på Jorvik" class="w-full h-72 md:h-96 object-cover rounded-2xl group-hover:scale-[1.01] transition-transform duration-500">
-        <div class="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-white/90 backdrop-blur-md border border-[#FAD2E1] flex items-center justify-between">
+        <div class="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-white/90 backdrop-blur-md border border-[#EBC6D2] flex items-center justify-between">
           <div class="text-left">
             <span class="text-[10px] uppercase tracking-widest font-semibold text-[#A26C81] block">Gemenskap & Fika</span>
             <span class="font-serif-elegant text-lg md:text-xl font-bold text-[#453039]">Avslappnade stunder tillsammans</span>
           </div>
-          <span class="px-3 py-1 rounded-full bg-[#FFEBF2] text-[#8C5267] text-xs font-medium">100% Mys</span>
+          <span class="px-3 py-1 rounded-full bg-[#FBECEF] text-[#8C5267] text-xs font-medium">100% Mys</span>
         </div>
       </div>
 
       <!-- Kort om oss / Snabböversikt -->
-      <div class="pearl-card p-6 md:p-8 rounded-3xl max-w-3xl mx-auto border border-[#F7D6E2] text-left">
+      <div class="reveal pearl-card p-6 md:p-8 rounded-3xl max-w-3xl mx-auto border border-[#EED3DC] text-left">
         <h3 class="font-serif-elegant text-2xl font-semibold text-[#48333D] text-center mb-6">Kort om Ice Pearls</h3>
         <div class="grid sm:grid-cols-2 gap-4 text-xs text-[#5D4751]">
           <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/70 border border-[#FCE6EE]">
@@ -163,19 +253,19 @@
   </section>
 
   <!-- BILDGALLERI / VÅRA STUNDER -->
-  <section id="galleri" class="py-20 px-6 bg-gradient-to-b from-[#FAF7F7] via-[#FFF9FB] to-[#FAF7F7]">
+  <section id="galleri" class="py-20 px-6 bg-gradient-to-b from-[#FAF7F7] via-[#FDF5F7] to-[#FAF7F7]">
     <div class="max-w-6xl mx-auto">
-      <div class="text-center mb-14">
-        <span class="text-xs uppercase tracking-[0.25em] text-[#B27F93] font-semibold">Våra Stunder</span>
+      <div class="reveal text-center mb-14">
+        <span class="text-xs uppercase tracking-[0.25em] text-[#A87185] font-semibold">Våra Stunder</span>
         <h2 class="font-serif-elegant text-4xl md:text-5xl font-light text-[#3D2931] mt-2">Gemenskap & Minnen</h2>
-        <div class="w-12 h-[1px] bg-[#E8A5BA] mx-auto mt-4"></div>
+        <div class="w-12 h-[1px] bg-[#D696A9] mx-auto mt-4"></div>
         <p class="text-sm text-[#7D6772] mt-3 max-w-lg mx-auto">Från mysiga picknickar och danskvällar till långritter i Jorviks magiska världar.</p>
       </div>
 
       <div class="grid md:grid-cols-2 gap-6">
         
         <!-- Bild 1: Pandoria Ritt -->
-        <div class="photo-card pearl-card p-3 rounded-3xl bg-white border border-[#F6DCE5] overflow-hidden group">
+        <div class="reveal photo-card pearl-card p-3 rounded-3xl bg-white border border-[#EED3DC] overflow-hidden group">
           <div class="overflow-hidden rounded-2xl relative aspect-[16/10]">
             <img src="images/gallery-1.jpg" alt="Långritt i Pandoria" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" onclick="openLightbox('images/gallery-1.jpg', 'Äventyrsritt i Pandoria')">
             <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-medium">
@@ -189,7 +279,7 @@
         </div>
 
         <!-- Bild 2: Rosa Picknick -->
-        <div class="photo-card pearl-card p-3 rounded-3xl bg-white border border-[#F6DCE5] overflow-hidden group">
+        <div class="reveal reveal-delay-1 photo-card pearl-card p-3 rounded-3xl bg-white border border-[#EED3DC] overflow-hidden group">
           <div class="overflow-hidden rounded-2xl relative aspect-[16/10]">
             <img src="images/gallery-3.jpg" alt="Fika och picknick i det gröna" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" onclick="openLightbox('images/gallery-3.jpg', 'Rosa fika och picknick')">
             <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-medium">
@@ -203,7 +293,7 @@
         </div>
 
         <!-- Bild 3: Lek & Skoj i Paviljongen -->
-        <div class="photo-card pearl-card p-3 rounded-3xl bg-white border border-[#F6DCE5] overflow-hidden group">
+        <div class="reveal photo-card pearl-card p-3 rounded-3xl bg-white border border-[#EED3DC] overflow-hidden group">
           <div class="overflow-hidden rounded-2xl relative aspect-[16/10]">
             <img src="images/gallery-2.jpg" alt="Lekfull samling i paviljongen" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" onclick="openLightbox('images/gallery-2.jpg', 'Lekfull samling i paviljongen')">
             <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-medium">
@@ -217,7 +307,7 @@
         </div>
 
         <!-- Bild 4: Dans & Fest -->
-        <div class="photo-card pearl-card p-3 rounded-3xl bg-white border border-[#F6DCE5] overflow-hidden group">
+        <div class="reveal reveal-delay-1 photo-card pearl-card p-3 rounded-3xl bg-white border border-[#EED3DC] overflow-hidden group">
           <div class="overflow-hidden rounded-2xl relative aspect-[16/10]">
             <img src="images/gallery-4.png" alt="Dansgolv och fest" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" onclick="openLightbox('images/gallery-4.png', 'Fest på dansgolvet')">
             <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-medium">
@@ -237,13 +327,13 @@
   <!-- Om oss sektion -->
   <section id="om-oss" class="py-20 px-6">
     <div class="max-w-4xl mx-auto">
-      <div class="text-center mb-14">
-        <span class="text-xs uppercase tracking-[0.25em] text-[#B27F93] font-semibold">Om Ice Pearls</span>
+      <div class="reveal text-center mb-14">
+        <span class="text-xs uppercase tracking-[0.25em] text-[#A87185] font-semibold">Om Ice Pearls</span>
         <h2 class="font-serif-elegant text-4xl md:text-5xl font-light text-[#3D2931] mt-2">En klubb utan måsten</h2>
-        <div class="w-12 h-[1px] bg-[#E8A5BA] mx-auto mt-4"></div>
+        <div class="w-12 h-[1px] bg-[#D696A9] mx-auto mt-4"></div>
       </div>
 
-      <div class="pearl-card p-8 md:p-12 rounded-3xl space-y-6 text-[#6B5560] leading-relaxed text-sm md:text-base font-light">
+      <div class="reveal pearl-card p-8 md:p-12 rounded-3xl space-y-6 text-[#6B5560] leading-relaxed text-sm md:text-base font-light">
         <p>
           <strong class="font-medium text-[#48323C]">Ice Pearls</strong> är en klubb på Airstar med ungefär 17 medlemmar i dagsläget. Vi är ett trevligt gäng som gärna vill bli fler! 
         </p>
@@ -258,21 +348,21 @@
   </section>
 
   <!-- Roller & Mästare sektion -->
-  <section id="roller" class="py-20 px-6 bg-gradient-to-b from-[#FAF7F7] via-[#FFF9FB] to-[#FAF7F7]">
+  <section id="roller" class="py-20 px-6 bg-gradient-to-b from-[#FAF7F7] via-[#FDF5F7] to-[#FAF7F7]">
     <div class="max-w-4xl mx-auto">
-      <div class="text-center mb-14">
-        <span class="text-xs uppercase tracking-[0.25em] text-[#B27F93] font-semibold">Vår Filosofi</span>
+      <div class="reveal text-center mb-14">
+        <span class="text-xs uppercase tracking-[0.25em] text-[#A87185] font-semibold">Vår Filosofi</span>
         <h2 class="font-serif-elegant text-4xl md:text-5xl font-light text-[#3D2931] mt-2">Ingen rangordning – Alla är Mästare</h2>
-        <div class="w-12 h-[1px] bg-[#E8A5BA] mx-auto mt-4"></div>
+        <div class="w-12 h-[1px] bg-[#D696A9] mx-auto mt-4"></div>
         <p class="text-sm text-[#7D6772] mt-3 max-w-xl mx-auto">
           Hos oss avgör inga roller vem som får bestämma eller ta initiativ.
         </p>
       </div>
 
       <div class="grid md:grid-cols-2 gap-8 items-stretch">
-        <div class="pearl-card p-8 rounded-3xl flex flex-col justify-between">
+        <div class="reveal pearl-card p-8 rounded-3xl flex flex-col justify-between">
           <div>
-            <div class="w-12 h-12 rounded-2xl bg-[#FFEBF2] text-2xl flex items-center justify-center border border-[#FAD3E2] mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-[#FBECEF] text-2xl flex items-center justify-center border border-[#EBC6D2] mb-6">
               👑
             </div>
             <h3 class="font-serif-elegant text-2xl font-semibold text-[#443039] mb-3">Ledningen håller i strukturen</h3>
@@ -280,14 +370,14 @@
               Vi har en klubbägare och en klubbledare som sköter klubbens administration, tar emot nya ansökningar och ser till att klubben rullar harmoniskt.
             </p>
           </div>
-          <div class="mt-6 pt-4 border-t border-[#F5DCE5] text-xs font-medium text-[#8F5B70]">
+          <div class="mt-6 pt-4 border-t border-[#EFE0E5] text-xs font-medium text-[#8F5B70]">
             ✦ Trygg och tydlig grund för alla
           </div>
         </div>
 
-        <div class="pearl-card p-8 rounded-3xl flex flex-col justify-between">
+        <div class="reveal reveal-delay-1 pearl-card p-8 rounded-3xl flex flex-col justify-between">
           <div>
-            <div class="w-12 h-12 rounded-2xl bg-[#FFEBF2] text-2xl flex items-center justify-center border border-[#FAD3E2] mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-[#FBECEF] text-2xl flex items-center justify-center border border-[#EBC6D2] mb-6">
               ✨
             </div>
             <h3 class="font-serif-elegant text-2xl font-semibold text-[#443039] mb-3">Medlemmar har rollen Mästare</h3>
@@ -295,7 +385,7 @@
               Som mästare får du gärna starta egna event och aktiviteter precis när du känner för det — och alla som är intresserade hakar på! Du behöver inte klättra i något rangsystem för att bidra och ha kul.
             </p>
           </div>
-          <div class="mt-6 pt-4 border-t border-[#F5DCE5] text-xs font-medium text-[#8F5B70]">
+          <div class="mt-6 pt-4 border-t border-[#EFE0E5] text-xs font-medium text-[#8F5B70]">
             ✦ Frihet, delaktighet och egna initiativ
           </div>
         </div>
@@ -306,30 +396,30 @@
   <!-- Ledning sektion -->
   <section id="ledning" class="py-20 px-6">
     <div class="max-w-4xl mx-auto">
-      <div class="text-center mb-14">
-        <span class="text-xs uppercase tracking-[0.25em] text-[#B27F93] font-semibold">Kontakt</span>
+      <div class="reveal text-center mb-14">
+        <span class="text-xs uppercase tracking-[0.25em] text-[#A87185] font-semibold">Kontakt</span>
         <h2 class="font-serif-elegant text-4xl md:text-5xl font-light text-[#3D2931] mt-2">Klubbledningen</h2>
-        <div class="w-12 h-[1px] bg-[#E8A5BA] mx-auto mt-4"></div>
+        <div class="w-12 h-[1px] bg-[#D696A9] mx-auto mt-4"></div>
         <p class="text-xs text-[#7F6A74] mt-3">Grundat i mars 2026</p>
       </div>
 
       <div class="grid sm:grid-cols-2 gap-8 max-w-2xl mx-auto">
         <!-- Arabella -->
-        <div class="pearl-card p-8 rounded-3xl text-center hover:-translate-y-1 transition-all duration-300">
-          <div class="w-24 h-24 mx-auto rounded-full border-2 border-[#F9C9DA] overflow-hidden shadow-sm mb-4 bg-white cursor-pointer group" onclick="openLightbox('images/scarlett.jpg', 'Arabella Moonstar • Klubbägare')">
+        <div class="reveal pearl-card p-8 rounded-3xl text-center hover:-translate-y-1 transition-all duration-300">
+          <div class="w-24 h-24 mx-auto rounded-full border-2 border-[#E5B8C7] overflow-hidden shadow-sm mb-4 bg-white cursor-pointer group" onclick="openLightbox('images/scarlett.jpg', 'Arabella Moonstar • Klubbägare')">
             <img src="images/scarlett.jpg" alt="Arabella Moonstar" class="w-full h-full object-cover object-[52%_38%] scale-125 group-hover:scale-135 transition-transform duration-300">
           </div>
-          <span class="inline-block px-3 py-0.5 rounded-full bg-[#FFEBF1] text-[#965A70] text-[10px] font-semibold uppercase tracking-wider mb-2">Klubbägare</span>
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#FBECEF] text-[#8F5368] text-[10px] font-semibold uppercase tracking-wider mb-2">Klubbägare</span>
           <h3 class="font-serif-elegant text-2xl font-bold text-[#453039]">Arabella Moonstar</h3>
           <p class="text-xs text-[#7F6A74] mt-2">Ansvarar för klubben, gemenskapen och välkomnar nya pärlor.</p>
         </div>
 
         <!-- Wilma -->
-        <div class="pearl-card p-8 rounded-3xl text-center hover:-translate-y-1 transition-all duration-300">
-          <div class="w-24 h-24 mx-auto rounded-full border-2 border-[#F9C9DA] overflow-hidden shadow-sm mb-4 bg-white cursor-pointer group" onclick="openLightbox('images/wilma.jpg', 'Wilma Nightstar • Klubbledare')">
+        <div class="reveal reveal-delay-1 pearl-card p-8 rounded-3xl text-center hover:-translate-y-1 transition-all duration-300">
+          <div class="w-24 h-24 mx-auto rounded-full border-2 border-[#E5B8C7] overflow-hidden shadow-sm mb-4 bg-white cursor-pointer group" onclick="openLightbox('images/wilma.jpg', 'Wilma Nightstar • Klubbledare')">
             <img src="images/wilma.jpg" alt="Wilma Nightstar" class="w-full h-full object-cover object-[48%_32%] scale-125 group-hover:scale-135 transition-transform duration-300">
           </div>
-          <span class="inline-block px-3 py-0.5 rounded-full bg-[#FFEBF1] text-[#965A70] text-[10px] font-semibold uppercase tracking-wider mb-2">Klubbledare</span>
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#FBECEF] text-[#8F5368] text-[10px] font-semibold uppercase tracking-wider mb-2">Klubbledare</span>
           <h3 class="font-serif-elegant text-2xl font-bold text-[#453039]">Wilma Nightstar</h3>
           <p class="text-xs text-[#7F6A74] mt-2">Ansvarar för klubben, stämningen och aktiviteter när andan faller på.</p>
         </div>
@@ -338,40 +428,40 @@
   </section>
 
   <!-- Medlemmar sektion -->
-  <section id="medlemmar" class="py-20 px-6 bg-gradient-to-b from-[#FAF7F7] via-[#FFF9FB] to-[#FAF7F7]">
+  <section id="medlemmar" class="py-20 px-6 bg-gradient-to-b from-[#FAF7F7] via-[#FDF5F7] to-[#FAF7F7]">
     <div class="max-w-4xl mx-auto">
-      <div class="text-center mb-14">
-        <span class="text-xs uppercase tracking-[0.25em] text-[#B27F93] font-semibold">Våra Pärlor</span>
+      <div class="reveal text-center mb-14">
+        <span class="text-xs uppercase tracking-[0.25em] text-[#A87185] font-semibold">Våra Pärlor</span>
         <h2 class="font-serif-elegant text-4xl md:text-5xl font-light text-[#3D2931] mt-2">Medlemmar</h2>
-        <div class="w-12 h-[1px] bg-[#E8A5BA] mx-auto mt-4"></div>
+        <div class="w-12 h-[1px] bg-[#D696A9] mx-auto mt-4"></div>
         <p class="text-sm text-[#7F6A74] mt-3 max-w-lg mx-auto">Alla våra medlemmar har rollen Mästare och bidrar till vår varma och avslappnade gemenskap.</p>
       </div>
 
       <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
         <!-- Emelie Darklund -->
-        <div class="pearl-card p-7 rounded-3xl text-center hover:-translate-y-1 transition-all duration-300">
-          <div class="w-20 h-20 mx-auto rounded-full border-2 border-[#F9C9DA] overflow-hidden shadow-sm mb-4 bg-white cursor-pointer group" onclick="openLightbox('images/emelie-darklund.jpg', 'Emelie Darklund • Mästare')">
+        <div class="reveal pearl-card p-7 rounded-3xl text-center hover:-translate-y-1 transition-all duration-300">
+          <div class="w-20 h-20 mx-auto rounded-full border-2 border-[#E5B8C7] overflow-hidden shadow-sm mb-4 bg-white cursor-pointer group" onclick="openLightbox('images/emelie-darklund.jpg', 'Emelie Darklund • Mästare')">
             <img src="images/emelie-darklund.jpg" alt="Emelie Darklund" class="w-full h-full object-cover object-[55%_30%] scale-115 group-hover:scale-125 transition-transform duration-300">
           </div>
-          <span class="inline-block px-3 py-0.5 rounded-full bg-[#FFEBF1] text-[#965A70] text-[10px] font-semibold uppercase tracking-wider mb-2">Mästare</span>
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#FBECEF] text-[#8F5368] text-[10px] font-semibold uppercase tracking-wider mb-2">Mästare</span>
           <h3 class="font-serif-elegant text-2xl font-bold text-[#453039]">Emelie Darklund</h3>
         </div>
 
         <!-- Emelie Moonsparrow -->
-        <div class="pearl-card p-7 rounded-3xl text-center hover:-translate-y-1 transition-all duration-300">
-          <div class="w-20 h-20 mx-auto rounded-full pearl-gradient border-2 border-[#F9C9DA] flex items-center justify-center font-serif-elegant text-2xl font-semibold text-[#8C566A] shadow-sm mb-4 bg-white">
+        <div class="reveal reveal-delay-1 pearl-card p-7 rounded-3xl text-center hover:-translate-y-1 transition-all duration-300">
+          <div class="w-20 h-20 mx-auto rounded-full pearl-gradient border-2 border-[#E5B8C7] flex items-center justify-center font-serif-elegant text-2xl font-semibold text-[#8C566A] shadow-sm mb-4 bg-white">
             EM
           </div>
-          <span class="inline-block px-3 py-0.5 rounded-full bg-[#FFEBF1] text-[#965A70] text-[10px] font-semibold uppercase tracking-wider mb-2">Mästare</span>
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#FBECEF] text-[#8F5368] text-[10px] font-semibold uppercase tracking-wider mb-2">Mästare</span>
           <h3 class="font-serif-elegant text-2xl font-bold text-[#453039]">Emelie Moonsparrow</h3>
         </div>
 
         <!-- Vera Biggarden -->
-        <div class="pearl-card p-7 rounded-3xl text-center hover:-translate-y-1 transition-all duration-300">
-          <div class="w-20 h-20 mx-auto rounded-full border-2 border-[#F9C9DA] overflow-hidden shadow-sm mb-4 bg-white cursor-pointer group" onclick="openLightbox('images/vera.jpg', 'Vera Biggarden • Mästare')">
+        <div class="reveal reveal-delay-2 pearl-card p-7 rounded-3xl text-center hover:-translate-y-1 transition-all duration-300">
+          <div class="w-20 h-20 mx-auto rounded-full border-2 border-[#E5B8C7] overflow-hidden shadow-sm mb-4 bg-white cursor-pointer group" onclick="openLightbox('images/vera.jpg', 'Vera Biggarden • Mästare')">
             <img src="images/vera.jpg" alt="Vera Biggarden" class="w-full h-full object-cover object-[50%_46%] scale-125 group-hover:scale-135 transition-transform duration-300">
           </div>
-          <span class="inline-block px-3 py-0.5 rounded-full bg-[#FFEBF1] text-[#965A70] text-[10px] font-semibold uppercase tracking-wider mb-2">Mästare</span>
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#FBECEF] text-[#8F5368] text-[10px] font-semibold uppercase tracking-wider mb-2">Mästare</span>
           <h3 class="font-serif-elegant text-2xl font-bold text-[#453039]">Vera Biggarden</h3>
         </div>
       </div>
@@ -381,15 +471,15 @@
   <!-- Klubboutfit & Häst sektion -->
   <section id="klubboutfit" class="py-20 px-6">
     <div class="max-w-5xl mx-auto">
-      <div class="text-center mb-14">
-        <span class="text-xs uppercase tracking-[0.25em] text-[#B27F93] font-semibold">Vår Estetik</span>
+      <div class="reveal text-center mb-14">
+        <span class="text-xs uppercase tracking-[0.25em] text-[#A87185] font-semibold">Vår Estetik</span>
         <h2 class="font-serif-elegant text-4xl md:text-5xl font-light text-[#3D2931] mt-2">Klubboutfit</h2>
-        <div class="w-12 h-[1px] bg-[#E8A5BA] mx-auto mt-4"></div>
+        <div class="w-12 h-[1px] bg-[#D696A9] mx-auto mt-4"></div>
         <p class="text-sm text-[#7C6670] mt-3">Gammelrosa, pärlvitt, krispigt vitt och eleganta svarta detaljer.</p>
       </div>
 
       <!-- Outfit-bild med exakta pilar till varje del -->
-      <div class="pearl-card p-3 sm:p-5 rounded-3xl border border-[#F6DCE5] mb-8">
+      <div class="reveal pearl-card p-3 sm:p-5 rounded-3xl border border-[#EED3DC] mb-8">
         <div class="relative w-full overflow-hidden rounded-2xl shadow-sm bg-[#FAF7F7]">
           <img src="images/klubboutfit.jpg" alt="Ice Pearls Klubboutfit" class="w-full h-auto block select-none">
 
@@ -516,25 +606,25 @@
       <!-- Överskådlig utrustningslista (perfekt även på mobilen) -->
       <div class="grid md:grid-cols-2 gap-6 mb-8">
         <!-- Ryttare -->
-        <div class="pearl-card p-7 rounded-3xl border border-[#F6DCE5]">
+        <div class="reveal pearl-card p-7 rounded-3xl border border-[#EED3DC]">
           <div class="flex items-center gap-2.5 mb-5">
-            <span class="w-8 h-8 rounded-full bg-[#FFEAF1] border border-[#FAD2E1] flex items-center justify-center text-sm">🎀</span>
+            <span class="w-8 h-8 rounded-full bg-[#FBECEF] border border-[#EBC6D2] flex items-center justify-center text-sm">🎀</span>
             <h3 class="font-serif-elegant text-2xl font-bold text-[#453039]">Ryttarutrustning</h3>
           </div>
           <ul class="space-y-3 text-xs sm:text-sm text-[#5E4852]">
-            <li class="flex justify-between gap-4 pb-2.5 border-b border-[#F7E5EC]">
+            <li class="flex justify-between gap-4 pb-2.5 border-b border-[#F2E2E8]">
               <span class="font-semibold text-[#9A6075]">Huvud</span>
               <span class="text-right">Valfri svart hjälm/hatt</span>
             </li>
-            <li class="flex justify-between gap-4 pb-2.5 border-b border-[#F7E5EC]">
+            <li class="flex justify-between gap-4 pb-2.5 border-b border-[#F2E2E8]">
               <span class="font-semibold text-[#9A6075]">Jacka</span>
               <span class="text-right">Hoppjacka i världsklass</span>
             </li>
-            <li class="flex justify-between gap-4 pb-2.5 border-b border-[#F7E5EC]">
+            <li class="flex justify-between gap-4 pb-2.5 border-b border-[#F2E2E8]">
               <span class="font-semibold text-[#9A6075]">Handskar</span>
               <span class="text-right">Valfria svarta/vita</span>
             </li>
-            <li class="flex justify-between gap-4 pb-2.5 border-b border-[#F7E5EC]">
+            <li class="flex justify-between gap-4 pb-2.5 border-b border-[#F2E2E8]">
               <span class="font-semibold text-[#9A6075]">Byxor</span>
               <span class="text-right">Valfria vita</span>
             </li>
@@ -546,21 +636,21 @@
         </div>
 
         <!-- Häst -->
-        <div class="pearl-card p-7 rounded-3xl border border-[#F6DCE5]">
+        <div class="reveal reveal-delay-1 pearl-card p-7 rounded-3xl border border-[#EED3DC]">
           <div class="flex items-center gap-2.5 mb-5">
-            <span class="w-8 h-8 rounded-full bg-[#FFEAF1] border border-[#FAD2E1] flex items-center justify-center text-sm">🐴</span>
+            <span class="w-8 h-8 rounded-full bg-[#FBECEF] border border-[#EBC6D2] flex items-center justify-center text-sm">🐴</span>
             <h3 class="font-serif-elegant text-2xl font-bold text-[#453039]">Hästutrustning</h3>
           </div>
           <ul class="space-y-3 text-xs sm:text-sm text-[#5E4852]">
-            <li class="flex justify-between gap-4 pb-2.5 border-b border-[#F7E5EC]">
+            <li class="flex justify-between gap-4 pb-2.5 border-b border-[#F2E2E8]">
               <span class="font-semibold text-[#9A6075]">Träns</span>
               <span class="text-right">Valfritt svart träns</span>
             </li>
-            <li class="flex justify-between gap-4 pb-2.5 border-b border-[#F7E5EC]">
+            <li class="flex justify-between gap-4 pb-2.5 border-b border-[#F2E2E8]">
               <span class="font-semibold text-[#9A6075]">Sadel</span>
               <span class="text-right">Valfri svart hoppsadel</span>
             </li>
-            <li class="flex justify-between gap-4 pb-2.5 border-b border-[#F7E5EC]">
+            <li class="flex justify-between gap-4 pb-2.5 border-b border-[#F2E2E8]">
               <span class="font-semibold text-[#9A6075]">Schabrak</span>
               <span class="text-right">Hoppschabrak i världsklass</span>
             </li>
@@ -569,7 +659,7 @@
               <span class="text-right">Valfritt/vita lindor</span>
             </li>
           </ul>
-          <div class="mt-6 p-3.5 rounded-2xl bg-[#FFF6F9] border border-[#FBE0EA] text-xs text-[#876473] text-center">
+          <div class="mt-6 p-3.5 rounded-2xl bg-[#FDF5F7] border border-[#EED5DE] text-xs text-[#876473] text-center">
             Inga krav på att ha outfiten direkt — vi matchar när vi vill för gemensamma bilder och mysritter! 🌸
           </div>
         </div>
@@ -578,13 +668,13 @@
   </section>
 
   <!-- Ansökningsformulär sektion -->
-  <section id="ansok" class="py-20 px-6">
+  <section id="ansok" class="py-20 px-6 bg-gradient-to-b from-[#FAF7F7] via-[#FDF5F7] to-[#FAF7F7]">
     <div class="max-w-2xl mx-auto">
-      <div class="pearl-card p-8 md:p-12 rounded-3xl border border-[#F8D2DF] shadow-md relative">
+      <div class="reveal pearl-card p-8 md:p-12 rounded-3xl border border-[#EBCBD6] shadow-md relative">
         <div class="text-center mb-8">
-          <span class="text-xs uppercase tracking-[0.25em] text-[#B27F93] font-semibold">Bli en del av gänget</span>
+          <span class="text-xs uppercase tracking-[0.25em] text-[#A87185] font-semibold">Bli en del av gänget</span>
           <h2 class="font-serif-elegant text-4xl md:text-5xl font-light text-[#3D2931] mt-2">Gå med i Ice Pearls</h2>
-          <div class="w-12 h-[1px] bg-[#E8A5BA] mx-auto mt-4"></div>
+          <div class="w-12 h-[1px] bg-[#D696A9] mx-auto mt-4"></div>
           <p class="text-xs text-[#7D6772] mt-3">Skicka en kort intresseanmälan nedan så hör vi av oss!</p>
         </div>
 
@@ -592,31 +682,31 @@
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-semibold uppercase tracking-wider text-[#69525C] mb-1.5">Ditt SSO-Namn *</label>
-              <input type="text" id="appSsoName" required placeholder="t.ex. Chloe Winterbell" class="w-full px-4 py-3 rounded-xl bg-white border border-[#F2D1DC] text-xs focus:outline-none focus:border-[#E597AE] transition-colors">
+              <input type="text" id="appSsoName" required placeholder="t.ex. Chloe Winterbell" class="w-full px-4 py-3 rounded-xl bg-white border border-[#EBCAD5] text-xs focus:outline-none focus:border-[#C88497] transition-colors">
             </div>
             <div>
               <label class="block text-xs font-semibold uppercase tracking-wider text-[#69525C] mb-1.5">Discord <span class="text-[#A78290] font-normal">(valfritt)</span></label>
-              <input type="text" id="appDiscord" placeholder="t.ex. chloe#1234" class="w-full px-4 py-3 rounded-xl bg-white border border-[#F2D1DC] text-xs focus:outline-none focus:border-[#E597AE] transition-colors">
+              <input type="text" id="appDiscord" placeholder="t.ex. chloe#1234" class="w-full px-4 py-3 rounded-xl bg-white border border-[#EBCAD5] text-xs focus:outline-none focus:border-[#C88497] transition-colors">
             </div>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-semibold uppercase tracking-wider text-[#69525C] mb-1.5">Din Ålder * (18+)</label>
-              <input type="text" id="appAge" required placeholder="t.ex. 22 år" class="w-full px-4 py-3 rounded-xl bg-white border border-[#F2D1DC] text-xs focus:outline-none focus:border-[#E597AE] transition-colors">
+              <input type="text" id="appAge" required placeholder="t.ex. 22 år" class="w-full px-4 py-3 rounded-xl bg-white border border-[#EBCAD5] text-xs focus:outline-none focus:border-[#C88497] transition-colors">
             </div>
             <div>
               <label class="block text-xs font-semibold uppercase tracking-wider text-[#69525C] mb-1.5">Din Level i SSO *</label>
-              <input type="text" id="appLevel" required placeholder="t.ex. Level 19" class="w-full px-4 py-3 rounded-xl bg-white border border-[#F2D1DC] text-xs focus:outline-none focus:border-[#E597AE] transition-colors">
+              <input type="text" id="appLevel" required placeholder="t.ex. Level 19" class="w-full px-4 py-3 rounded-xl bg-white border border-[#EBCAD5] text-xs focus:outline-none focus:border-[#C88497] transition-colors">
             </div>
           </div>
 
           <div>
             <label class="block text-xs font-semibold uppercase tracking-wider text-[#69525C] mb-1.5">Kort om dig och varför du vill gå med *</label>
-            <textarea id="appMotivation" rows="3" required placeholder="Berätta gärna kort om dig själv och vad du söker i en vuxenklubb..." class="w-full px-4 py-3 rounded-xl bg-white border border-[#F2D1DC] text-xs focus:outline-none focus:border-[#E597AE] transition-colors"></textarea>
+            <textarea id="appMotivation" rows="3" required placeholder="Berätta gärna kort om dig själv och vad du söker i en vuxenklubb..." class="w-full px-4 py-3 rounded-xl bg-white border border-[#EBCAD5] text-xs focus:outline-none focus:border-[#C88497] transition-colors"></textarea>
           </div>
 
-          <button type="submit" id="submitBtn" class="w-full py-4 rounded-xl bg-gradient-to-r from-[#F7BACD] via-[#F4A8BF] to-[#F193AF] text-white text-xs font-semibold uppercase tracking-widest hover:opacity-95 shadow-md transition-all">
+          <button type="submit" id="submitBtn" class="w-full py-4 rounded-xl btn-dusty-rose text-xs font-semibold uppercase tracking-widest">
             Skicka ansökan ✨
           </button>
         </form>
@@ -651,6 +741,13 @@
     </div>
   </footer>
 
+  <!-- ==================== TILLBAKA UPP-KNAPP ==================== -->
+  <button id="backToTop" type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Tillbaka till toppen" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-white/95 backdrop-blur-md border border-[#E5B8C7] text-[#8F5368] shadow-[0_8px_24px_-6px_rgba(188,118,137,0.45)] hover:bg-[#FDF3F6] hover:-translate-y-0.5 flex items-center justify-center">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+    </svg>
+  </button>
+
   <!-- ==================== LIGHTBOX MODAL FÖR BILDER ==================== -->
   <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4 cursor-pointer" onclick="closeLightbox()">
     <div class="max-w-4xl max-h-[90vh] relative" onclick="event.stopPropagation()">
@@ -663,6 +760,59 @@
   </div>
 
   <script>
+    // ================= MOBILMENY =================
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      const openIcon = document.getElementById('menuIconOpen');
+      const closeIcon = document.getElementById('menuIconClose');
+      const isOpen = menu.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      openIcon.classList.toggle('hidden', isOpen);
+      closeIcon.classList.toggle('hidden', !isOpen);
+    }
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      const openIcon = document.getElementById('menuIconOpen');
+      const closeIcon = document.getElementById('menuIconClose');
+      menu.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+      openIcon.classList.remove('hidden');
+      closeIcon.classList.add('hidden');
+    }
+
+    // ================= MJUKA SKROLL-ANIMATIONER & TILLBAKA UPP =================
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+      revealEls.forEach(el => observer.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('is-visible'));
+    }
+
+    const backToTopBtn = document.getElementById('backToTop');
+    const siteHeader = document.getElementById('siteHeader');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      backToTopBtn.classList.toggle('is-visible', y > 420);
+      siteHeader.classList.toggle('shadow-[0_6px_26px_-10px_rgba(188,118,137,0.28)]', y > 20);
+    }, { passive: true });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeMobileMenu();
+      }
+    });
+
     // ================= LIGHTBOX FÖR BILDER =================
     function openLightbox(src, caption) {
       document.getElementById('lightboxImg').src = src;
