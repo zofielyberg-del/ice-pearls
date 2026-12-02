@@ -91,6 +91,10 @@
         </div>
       </div>
 
+      <div id="dbStatusBanner" class="hidden rounded-2xl p-4 bg-amber-50 border border-amber-200 text-amber-900 text-xs flex flex-wrap items-center justify-between gap-2">
+        <span>⚠️ <strong>Molndatabasen (Supabase) är pausad eller kan inte nås.</strong> Visar lokalt sparade ansökningar. Gå till <a href="https://supabase.com/dashboard" target="_blank" rel="noopener" class="underline font-semibold">supabase.com</a> och klicka <em>Restore project</em> för att väcka den.</span>
+      </div>
+
       <div id="appsList" class="space-y-4">
         <!-- Renderas dynamiskt -->
       </div>
@@ -145,9 +149,12 @@
 
     async function loadApplications() {
       const container = document.getElementById('appsList');
-      container.innerHTML = '<p class="text-center py-10 text-xs text-[#8F7480]">Hämtar ansökningar från molnet...</p>';
+      const banner = document.getElementById('dbStatusBanner');
+      container.innerHTML = '<p class="text-center py-10 text-xs text-[#8F7480]">Hämtar ansökningar...</p>';
 
-      let apps = [];
+      let remoteApps = [];
+      let supabaseOnline = false;
+
       try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/applications?select=*&order=created_at.desc`, {
           headers: {
@@ -156,21 +163,30 @@
           }
         });
         if (res.ok) {
-          apps = await res.json();
+          remoteApps = await res.json();
+          supabaseOnline = true;
         }
       } catch (e) {
         console.warn('Supabase fetch error:', e);
       }
 
-      if (!apps || apps.length === 0) {
-        apps = getLocalApps();
+      if (banner) {
+        banner.classList.toggle('hidden', supabaseOnline);
       }
+
+      const localApps = getLocalApps();
+      // Om Supabase är online visar vi molnansökningar; om offline visar vi lokala ansökningar
+      const apps = supabaseOnline ? remoteApps : localApps;
 
       renderApps(apps);
     }
 
     function getLocalApps() {
       return JSON.parse(localStorage.getItem('ice_pearls_applications') || '[]');
+    }
+
+    function saveLocalApps(apps) {
+      localStorage.setItem('ice_pearls_applications', JSON.stringify(apps));
     }
 
     function renderApps(apps) {
@@ -221,11 +237,11 @@
           <div class="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs">
             <div class="flex items-center gap-2">
               <span class="text-xs text-[#8C7480] font-medium">Ändra status:</span>
-              <button onclick="changeStatus('${app.id}', 'Ny')" class="px-3 py-1 rounded-lg bg-white border border-[#E9C4D3] text-[#785464] hover:bg-[#FFEBF1] transition-colors">Ny</button>
-              <button onclick="changeStatus('${app.id}', 'Kontaktad')" class="px-3 py-1 rounded-lg bg-white border border-[#E9C4D3] text-[#785464] hover:bg-[#FFEBF1] transition-colors">Kontaktad</button>
-              <button onclick="changeStatus('${app.id}', 'Godkänd')" class="px-3 py-1 rounded-lg bg-white border border-[#E9C4D3] text-[#785464] hover:bg-[#FFEBF1] transition-colors">Godkänd</button>
+              <button onclick="changeStatus('${app.id}', 'Ny')" class="px-3 py-1 rounded-lg border transition-colors ${(app.status || 'Ny') === 'Ny' ? 'bg-[#D696A9] border-[#C68094] text-white font-semibold' : 'bg-white border-[#E9C4D3] text-[#785464] hover:bg-[#FFEBF1]'}">Ny</button>
+              <button onclick="changeStatus('${app.id}', 'Kontaktad')" class="px-3 py-1 rounded-lg border transition-colors ${app.status === 'Kontaktad' ? 'bg-amber-500 border-amber-600 text-white font-semibold' : 'bg-white border-[#E9C4D3] text-[#785464] hover:bg-[#FFEBF1]'}">Kontaktad</button>
+              <button onclick="changeStatus('${app.id}', 'Godkänd')" class="px-3 py-1 rounded-lg border transition-colors ${app.status === 'Godkänd' ? 'bg-emerald-600 border-emerald-700 text-white font-semibold' : 'bg-white border-[#E9C4D3] text-[#785464] hover:bg-[#FFEBF1]'}">Godkänd</button>
             </div>
-            <button onclick="removeApp('${app.id}')" class="text-rose-500 hover:text-rose-700 text-xs font-medium underline">
+            <button onclick="removeApp('${app.id}')" class="text-rose-500 hover:text-rose-700 text-xs font-medium underline cursor-pointer">
               Ta bort ansökan
             </button>
           </div>
@@ -251,19 +267,32 @@
     }
 
     async function changeStatus(id, newStatus) {
-      try {
-        await fetch(`${SUPABASE_URL}/rest/v1/applications?id=eq.${id}`, {
-          method: 'PATCH',
-          headers: {
-            'apikey': SUPABASE_KEY,
-            'Authorization': `Bearer ${SUPABASE_KEY}`,
-            'Content-Type': 'application/json',
-            'Prefer': 'return=representation'
-          },
-          body: JSON.stringify({ status: newStatus })
-        });
-      } catch (e) {
-        console.warn('Status update error:', e);
+      const idStr = String(id);
+
+      // 1. Uppdatera i Supabase om inte rent lokalt ID
+      if (!idStr.startsWith('local_')) {
+        try {
+          await fetch(`${SUPABASE_URL}/rest/v1/applications?id=eq.${encodeURIComponent(idStr)}`, {
+            method: 'PATCH',
+            headers: {
+              'apikey': SUPABASE_KEY,
+              'Authorization': `Bearer ${SUPABASE_KEY}`,
+              'Content-Type': 'application/json',
+              'Prefer': 'return=representation'
+            },
+            body: JSON.stringify({ status: newStatus })
+          });
+        } catch (e) {
+          console.warn('Status update error:', e);
+        }
+      }
+
+      // 2. Uppdatera även i localStorage så lokala ansökningar funkar direkt
+      const localApps = getLocalApps();
+      const target = localApps.find(a => String(a.id) === idStr);
+      if (target) {
+        target.status = newStatus;
+        saveLocalApps(localApps);
       }
 
       loadApplications();
@@ -271,17 +300,26 @@
 
     async function removeApp(id) {
       if (!confirm('Vill du verkligen ta bort denna ansökan?')) return;
-      try {
-        await fetch(`${SUPABASE_URL}/rest/v1/applications?id=eq.${id}`, {
-          method: 'DELETE',
-          headers: {
-            'apikey': SUPABASE_KEY,
-            'Authorization': `Bearer ${SUPABASE_KEY}`
-          }
-        });
-      } catch (e) {
-        console.warn('Delete error:', e);
+      const idStr = String(id);
+
+      // 1. Ta bort från Supabase om inte rent lokalt ID
+      if (!idStr.startsWith('local_')) {
+        try {
+          await fetch(`${SUPABASE_URL}/rest/v1/applications?id=eq.${encodeURIComponent(idStr)}`, {
+            method: 'DELETE',
+            headers: {
+              'apikey': SUPABASE_KEY,
+              'Authorization': `Bearer ${SUPABASE_KEY}`
+            }
+          });
+        } catch (e) {
+          console.warn('Delete error:', e);
+        }
       }
+
+      // 2. Ta bort även från localStorage
+      const localApps = getLocalApps().filter(a => String(a.id) !== idStr);
+      saveLocalApps(localApps);
 
       loadApplications();
     }
