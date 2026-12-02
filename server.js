@@ -59,6 +59,26 @@ const server = http.createServer((req, res) => {
   }
 
   // --- API Endpoints ---
+  if (pathname === '/api/keepalive' && req.method === 'GET') {
+    const supabaseUrl = process.env.SUPABASE_URL || 'https://mavozooclmpfspznrwun.supabase.co';
+    const supabaseKey = process.env.SUPABASE_KEY || process.env.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_GYb_4HfTwWhbDSihMcRnWw_tDp2bDqF';
+    fetch(`${supabaseUrl}/rest/v1/applications?select=id&limit=1`, {
+      headers: {
+        'apikey': supabaseKey,
+        'Authorization': `Bearer ${supabaseKey}`
+      }
+    })
+      .then(r => {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: r.ok, supabaseStatus: r.status, timestamp: new Date().toISOString() }));
+      })
+      .catch(err => {
+        res.writeHead(500, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: false, error: err.message }));
+      });
+    return;
+  }
+
   if (pathname === '/api/login' && req.method === 'POST') {
     let body = '';
     req.on('data', chunk => body += chunk);
