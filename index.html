@@ -836,6 +836,23 @@
     const SUPABASE_URL = 'https://mavozooclmpfspznrwun.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_GYb_4HfTwWhbDSihMcRnWw_tDp2bDqF';
 
+    // Håll Supabase vaket automatiskt när sidan besöks (max 1 lätt ping per 12h per besökare)
+    (function keepSupabaseAwake() {
+      try {
+        const lastPing = Number(localStorage.getItem('ice_pearls_sb_ping') || 0);
+        const twelveHours = 12 * 60 * 60 * 1000;
+        if (Date.now() - lastPing > twelveHours) {
+          localStorage.setItem('ice_pearls_sb_ping', String(Date.now()));
+          fetch(`${SUPABASE_URL}/rest/v1/applications?select=id&limit=1`, {
+            headers: {
+              'apikey': SUPABASE_KEY,
+              'Authorization': `Bearer ${SUPABASE_KEY}`
+            }
+          }).catch(() => {});
+        }
+      } catch (e) {}
+    })();
+
     async function handleApply(e) {
       e.preventDefault();
       const ssoName = document.getElementById('appSsoName').value.trim();
