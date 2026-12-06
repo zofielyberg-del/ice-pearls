@@ -108,6 +108,12 @@
       pointer-events: auto;
     }
 
+    /* Sömlös, silkeslen mask runt bakgrundsvideon */
+    .hero-video-mask {
+      -webkit-mask-image: radial-gradient(ellipse 85% 78% at 50% 42%, #000 35%, rgba(0,0,0,0.55) 65%, transparent 100%);
+      mask-image: radial-gradient(ellipse 85% 78% at 50% 42%, #000 35%, rgba(0,0,0,0.55) 65%, transparent 100%);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1; transform: none; transition: none; }
       .shimmer-text { animation: none; }
@@ -183,14 +189,13 @@
 
   <!-- Hero-sektion -->
   <section class="relative overflow-hidden pt-14 pb-20 px-6">
-    <!-- Diskret drömsk bakgrundsvideo med springande hästar i dimma (låg opacity) -->
-    <div class="absolute inset-x-0 top-0 h-[560px] md:h-[680px] overflow-hidden pointer-events-none -z-20" aria-hidden="true">
-      <video id="heroHorseVideo" autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover object-center opacity-[0.18] mix-blend-multiply scale-105">
-        <source src="videos/hero-horses.mp4" type="video/mp4">
+    <!-- Diskret drömsk bakgrundsvideo med springande hästar i dimma (50fps sömlös loop, låg opacity) -->
+    <div class="hero-video-mask absolute inset-x-0 top-0 h-[620px] md:h-[760px] overflow-hidden pointer-events-none -z-20" aria-hidden="true">
+      <video id="heroHorseVideo" autoplay muted loop playsinline preload="auto" class="w-full h-full object-cover object-center opacity-0 mix-blend-multiply blur-[1px] scale-105 transition-opacity duration-1000 ease-out will-change-transform">
+        <source src="videos/hero-horses.mp4?v=2" type="video/mp4">
       </video>
-      <!-- Mjuk pärlvit & gammelrosa slöja så videon smälter ut sömlöst i bakgrunden -->
-      <div class="absolute inset-0 bg-gradient-to-b from-[#FAF7F7]/50 via-[#FDF5F7]/20 to-[#FAF7F7]"></div>
-      <div class="absolute inset-0 bg-gradient-to-r from-[#FAF7F7]/65 via-transparent to-[#FAF7F7]/65"></div>
+      <!-- Mjuk pärlvit & gammelrosa slöja så videon smälter ut helt sömlöst -->
+      <div class="absolute inset-0 bg-gradient-to-b from-[#FAF7F7]/45 via-[#FDF5F7]/20 to-[#FAF7F7]"></div>
     </div>
 
     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-gradient-to-tr from-[#FFE8F0] via-[#FFF9FA] to-[#FFF0F5] rounded-full blur-3xl -z-10 opacity-45"></div>
@@ -886,10 +891,15 @@
   </div>
 
   <script>
-    // ================= DRÖMSK SLOW-MOTION PÅ BAKGRUNDSVIDEON =================
+    // ================= SILKESLEN FADE-IN PÅ BAKGRUNDSVIDEON =================
     const heroVideo = document.getElementById('heroHorseVideo');
     if (heroVideo) {
-      heroVideo.playbackRate = 0.78;
+      const revealVideo = () => {
+        heroVideo.classList.remove('opacity-0');
+        heroVideo.classList.add('opacity-[0.17]');
+      };
+      heroVideo.addEventListener('canplay', revealVideo, { once: true });
+      if (heroVideo.readyState >= 2) revealVideo();
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         heroVideo.pause();
       }
