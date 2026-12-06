@@ -4,8 +4,9 @@ const path = require('path');
 
 const PORT = 3000;
 const PUBLIC_DIR = __dirname;
-const APPS_FILE = path.join(PUBLIC_DIR, 'applications.json');
 const ADMIN_PASSWORD = 'loop26';
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://mavozooclmpfspznrwun.supabase.co';
+const SUPABASE_KEY = process.env.SUPABASE_KEY || process.env.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_GYb_4HfTwWhbDSihMcRnWw_tDp2bDqF';
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=UTF-8',
@@ -19,35 +20,33 @@ const MIME_TYPES = {
   '.ico': 'image/x-icon'
 };
 
-function readApplications() {
-  try {
-    if (!fs.existsSync(APPS_FILE)) {
-      fs.writeFileSync(APPS_FILE, JSON.stringify([], null, 2));
-      return [];
-    }
-    const data = fs.readFileSync(APPS_FILE, 'utf-8');
-    return JSON.parse(data || '[]');
-  } catch (err) {
-    console.error('Error reading applications:', err);
-    return [];
-  }
+function readBody(req) {
+  return new Promise((resolve, reject) => {
+    let body = '';
+    req.on('data', chunk => body += chunk);
+    req.on('end', () => resolve(body));
+    req.on('error', reject);
+  });
 }
 
-function writeApplications(apps) {
-  try {
-    fs.writeFileSync(APPS_FILE, JSON.stringify(apps, null, 2), 'utf-8');
-    return true;
-  } catch (err) {
-    console.error('Error writing applications:', err);
-    return false;
-  }
+function supabaseHeaders(extra = {}) {
+  return {
+    'apikey': SUPABASE_KEY,
+    'Authorization': `Bearer ${SUPABASE_KEY}`,
+    ...extra
+  };
 }
 
-const server = http.createServer((req, res) => {
+function isAuthorized(req, parsedUrl) {
+  const authHeader = req.headers['authorization'];
+  const pass = authHeader ? authHeader.replace(/^Bearer\s+/i, '').trim() : parsedUrl.searchParams.get('token');
+  return pass === ADMIN_PASSWORD;
+}
+
+const server = http.createServer(async (req, res) => {
   const parsedUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   const pathname = parsedUrl.pathname;
 
-  // Set CORS headers
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, DELETE, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
@@ -60,141 +59,215 @@ const server = http.createServer((req, res) => {
 
   // --- API Endpoints ---
   if (pathname === '/api/keepalive' && req.method === 'GET') {
-    const supabaseUrl = process.env.SUPABASE_URL || 'https://mavozooclmpfspznrwun.supabase.co';
-    const supabaseKey = process.env.SUPABASE_KEY || process.env.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_GYb_4HfTwWhbDSihMcRnWw_tDp2bDqF';
-    fetch(`${supabaseUrl}/rest/v1/applications?select=id&limit=1`, {
-      headers: {
-        'apikey': supabaseKey,
-        'Authorization': `Bearer ${supabaseKey}`
-      }
-    })
-      .then(r => {
-        res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ ok: r.ok, supabaseStatus: r.status, timestamp: new Date().toISOString() }));
-      })
-      .catch(err => {
-        res.writeHead(500, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ ok: false, error: err.message }));
+    try {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/applications?select=id&limit=1`, {
+        headers: supabaseHeaders()
       });
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({ ok: r.ok, supabaseStatus: r.status, timestamp: new Date().toISOString() }));
+    } catch (err) {
+      res.writeHead(500, { 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({ ok: false, error: err.message }));
+    }
     return;
   }
 
   if (pathname === '/api/login' && req.method === 'POST') {
-    let body = '';
-    req.on('data', chunk => body += chunk);
-    req.on('end', () => {
-      try {
-        const { password } = JSON.parse(body || '{}');
-        if (password === ADMIN_PASSWORD) {
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ success: true, message: 'Inloggad!' }));
-        } else {
-          res.writeHead(401, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ success: false, message: 'Felaktigt lösenord' }));
-        }
-      } catch (e) {
-        res.writeHead(400, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: 'Ogiltigt format' }));
+    try {
+      const { password } = JSON.parse((await readBody(req)) || '{}');
+      if (password === ADMIN_PASSWORD) {
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8' });
+        res.end(JSON.stringify({ success: true, message: 'Inloggad!' }));
+      } else {
+        res.writeHead(401, { 'Content-Type': 'application/json; charset=UTF-8' });
+        res.end(JSON.stringify({ success: false, message: 'Felaktigt lösenord' }));
       }
-    });
+    } catch (e) {
+      res.writeHead(400, { 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({ error: 'Ogiltigt format' }));
+    }
     return;
   }
 
   if (pathname === '/api/apply' && req.method === 'POST') {
-    let body = '';
-    req.on('data', chunk => body += chunk);
-    req.on('end', () => {
-      try {
-        const payload = JSON.parse(body || '{}');
-        const apps = readApplications();
-        const now = new Date();
-        const formattedDate = now.toLocaleDateString('sv-SE') + ' ' + now.toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' });
-        
-        const newApp = {
-          id: 'app_' + Date.now(),
-          submittedAt: formattedDate,
-          ssoName: (payload.ssoName || '').trim(),
-          discord: (payload.discord || '-').trim(),
-          age: (payload.age || '').trim(),
-          level: (payload.level || '').trim(),
-          motivation: (payload.motivation || '').trim(),
-          status: 'Ny'
-        };
+    try {
+      const payload = JSON.parse((await readBody(req)) || '{}');
+      const ssoName = (payload.ssoName || payload.sso_name || '').trim();
+      const discord = (payload.discord || '-').trim() || '-';
+      const age = (payload.age || '').trim();
+      const level = (payload.level || '').trim();
+      const motivation = (payload.motivation || '').trim();
 
-        apps.unshift(newApp);
-        writeApplications(apps);
-
-        res.writeHead(201, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ success: true, application: newApp }));
-      } catch (e) {
-        res.writeHead(400, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: 'Kunde inte spara ansökan' }));
+      if (!ssoName || !age) {
+        res.writeHead(400, { 'Content-Type': 'application/json; charset=UTF-8' });
+        res.end(JSON.stringify({ success: false, error: 'Obligatoriska fält saknas' }));
+        return;
       }
-    });
+
+      const dbRes = await fetch(`${SUPABASE_URL}/rest/v1/applications`, {
+        method: 'POST',
+        headers: supabaseHeaders({
+          'Content-Type': 'application/json',
+          'Prefer': 'return=representation'
+        }),
+        body: JSON.stringify({
+          sso_name: ssoName,
+          discord,
+          age,
+          level: level || '-',
+          motivation: motivation || '-',
+          status: 'Ny'
+        })
+      });
+
+      const dbText = await dbRes.text();
+      if (!dbRes.ok) {
+        console.error('Supabase insert error:', dbRes.status, dbText);
+        res.writeHead(502, { 'Content-Type': 'application/json; charset=UTF-8' });
+        res.end(JSON.stringify({ success: false, error: 'Databasen kunde inte spara ansökan just nu.' }));
+        return;
+      }
+
+      let saved = null;
+      try {
+        const parsed = JSON.parse(dbText);
+        saved = Array.isArray(parsed) ? parsed[0] : parsed;
+      } catch (e) {}
+
+      // Skicka till Discord Webhook om konfigurerat i miljövariabler
+      const webhookUrl = process.env.DISCORD_WEBHOOK_URL;
+      if (webhookUrl) {
+        fetch(webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: 'Ice Pearls Ansökningar',
+            embeds: [{
+              title: '✨ Ny Medlemsansökan till Ice Pearls! ✨',
+              color: 0xD99CAB,
+              fields: [
+                { name: '👤 SSO-Namn', value: ssoName, inline: true },
+                { name: '🎂 Ålder', value: age, inline: true },
+                { name: '⭐ SSO-Level', value: level || '-', inline: true },
+                { name: '💬 Discord', value: discord, inline: true },
+                { name: '📝 Motivering', value: motivation || '-' }
+              ],
+              footer: { text: 'Ice Pearls • Airstar' },
+              timestamp: new Date().toISOString()
+            }]
+          })
+        }).catch(() => {});
+      }
+
+      res.writeHead(201, { 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({ success: true, application: saved }));
+    } catch (e) {
+      console.error('Apply error:', e);
+      res.writeHead(500, { 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({ success: false, error: 'Kunde inte spara ansökan' }));
+    }
     return;
   }
 
   if (pathname === '/api/applications' && req.method === 'GET') {
-    const authHeader = req.headers['authorization'];
-    const pass = authHeader ? authHeader.replace(/^Bearer\s+/, '') : parsedUrl.searchParams.get('token');
-    if (pass !== ADMIN_PASSWORD) {
-      res.writeHead(401, { 'Content-Type': 'application/json' });
+    if (!isAuthorized(req, parsedUrl)) {
+      res.writeHead(401, { 'Content-Type': 'application/json; charset=UTF-8' });
       res.end(JSON.stringify({ error: 'Obehörig åtkomst' }));
       return;
     }
-    const apps = readApplications();
-    res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify(apps));
-    return;
-  }
-
-  if (pathname.startsWith('/api/applications/') && req.method === 'DELETE') {
-    const authHeader = req.headers['authorization'];
-    const pass = authHeader ? authHeader.replace(/^Bearer\s+/, '') : parsedUrl.searchParams.get('token');
-    if (pass !== ADMIN_PASSWORD) {
-      res.writeHead(401, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ error: 'Obehörig' }));
-      return;
-    }
-    const id = pathname.replace('/api/applications/', '');
-    let apps = readApplications();
-    apps = apps.filter(a => a.id !== id);
-    writeApplications(apps);
-    res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ success: true }));
-    return;
-  }
-
-  if (pathname.startsWith('/api/applications/') && req.method === 'PATCH') {
-    const authHeader = req.headers['authorization'];
-    const pass = authHeader ? authHeader.replace(/^Bearer\s+/, '') : parsedUrl.searchParams.get('token');
-    if (pass !== ADMIN_PASSWORD) {
-      res.writeHead(401, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ error: 'Obehörig' }));
-      return;
-    }
-    const id = pathname.replace('/api/applications/', '');
-    let body = '';
-    req.on('data', chunk => body += chunk);
-    req.on('end', () => {
-      try {
-        const { status } = JSON.parse(body || '{}');
-        let apps = readApplications();
-        const app = apps.find(a => a.id === id);
-        if (app) {
-          app.status = status;
-          writeApplications(apps);
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ success: true, application: app }));
-        } else {
-          res.writeHead(404, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: 'Hittades inte' }));
-        }
-      } catch (e) {
-        res.writeHead(400, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: 'Felaktig begäran' }));
+    try {
+      const dbRes = await fetch(`${SUPABASE_URL}/rest/v1/applications?select=*&order=created_at.desc`, {
+        headers: supabaseHeaders()
+      });
+      const text = await dbRes.text();
+      if (!dbRes.ok) {
+        res.writeHead(502, { 'Content-Type': 'application/json; charset=UTF-8' });
+        res.end(JSON.stringify({ error: 'Kunde inte hämta ansökningar från Supabase' }));
+        return;
       }
-    });
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8', 'Cache-Control': 'no-store' });
+      res.end(text);
+    } catch (e) {
+      res.writeHead(502, { 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({ error: 'Kunde inte nå Supabase' }));
+    }
+    return;
+  }
+
+  if ((pathname === '/api/applications' || pathname.startsWith('/api/applications/')) && req.method === 'PATCH') {
+    if (!isAuthorized(req, parsedUrl)) {
+      res.writeHead(401, { 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({ error: 'Obehörig' }));
+      return;
+    }
+    try {
+      const body = JSON.parse((await readBody(req)) || '{}');
+      const id = pathname.startsWith('/api/applications/')
+        ? pathname.replace('/api/applications/', '')
+        : (body.id || parsedUrl.searchParams.get('id'));
+      const status = body.status;
+
+      if (!id || !status) {
+        res.writeHead(400, { 'Content-Type': 'application/json; charset=UTF-8' });
+        res.end(JSON.stringify({ error: 'ID och status krävs' }));
+        return;
+      }
+
+      const dbRes = await fetch(`${SUPABASE_URL}/rest/v1/applications?id=eq.${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        headers: supabaseHeaders({
+          'Content-Type': 'application/json',
+          'Prefer': 'return=representation'
+        }),
+        body: JSON.stringify({ status })
+      });
+      const text = await dbRes.text();
+      if (!dbRes.ok) {
+        res.writeHead(502, { 'Content-Type': 'application/json; charset=UTF-8' });
+        res.end(JSON.stringify({ error: 'Kunde inte uppdatera status i Supabase' }));
+        return;
+      }
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({ success: true, data: JSON.parse(text || '[]') }));
+    } catch (e) {
+      res.writeHead(400, { 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({ error: 'Felaktig begäran' }));
+    }
+    return;
+  }
+
+  if ((pathname === '/api/applications' || pathname.startsWith('/api/applications/')) && req.method === 'DELETE') {
+    if (!isAuthorized(req, parsedUrl)) {
+      res.writeHead(401, { 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({ error: 'Obehörig' }));
+      return;
+    }
+    try {
+      const id = pathname.startsWith('/api/applications/')
+        ? pathname.replace('/api/applications/', '')
+        : parsedUrl.searchParams.get('id');
+
+      if (!id) {
+        res.writeHead(400, { 'Content-Type': 'application/json; charset=UTF-8' });
+        res.end(JSON.stringify({ error: 'ID krävs' }));
+        return;
+      }
+
+      const dbRes = await fetch(`${SUPABASE_URL}/rest/v1/applications?id=eq.${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+        headers: supabaseHeaders()
+      });
+      if (!dbRes.ok) {
+        res.writeHead(502, { 'Content-Type': 'application/json; charset=UTF-8' });
+        res.end(JSON.stringify({ error: 'Kunde inte ta bort ansökan i Supabase' }));
+        return;
+      }
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({ success: true }));
+    } catch (e) {
+      res.writeHead(500, { 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({ error: 'Serverfel vid borttagning' }));
+    }
     return;
   }
 

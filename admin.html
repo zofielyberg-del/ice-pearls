@@ -155,19 +155,37 @@
       let remoteApps = [];
       let supabaseOnline = false;
 
+      // 1. Hämta via vår egen server (/api/applications) – fungerar i alla webbläsare utan CORS/adblocker-problem
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/applications?select=*&order=created_at.desc`, {
-          headers: {
-            'apikey': SUPABASE_KEY,
-            'Authorization': `Bearer ${SUPABASE_KEY}`
-          }
+        const res = await fetch('/api/applications', {
+          headers: { 'Authorization': `Bearer ${currentAuth}` },
+          cache: 'no-store'
         });
         if (res.ok) {
           remoteApps = await res.json();
           supabaseOnline = true;
         }
       } catch (e) {
-        console.warn('Supabase fetch error:', e);
+        console.warn('API fetch error, provar Supabase direkt:', e);
+      }
+
+      // 2. Reservväg: direkt mot Supabase
+      if (!supabaseOnline) {
+        try {
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/applications?select=*&order=created_at.desc`, {
+            headers: {
+              'apikey': SUPABASE_KEY,
+              'Authorization': `Bearer ${SUPABASE_KEY}`
+            },
+            cache: 'no-store'
+          });
+          if (res.ok) {
+            remoteApps = await res.json();
+            supabaseOnline = true;
+          }
+        } catch (e) {
+          console.warn('Supabase fetch error:', e);
+        }
       }
 
       if (banner) {
@@ -175,7 +193,6 @@
       }
 
       const localApps = getLocalApps();
-      // Om Supabase är online visar vi molnansökningar; om offline visar vi lokala ansökningar
       const apps = supabaseOnline ? remoteApps : localApps;
 
       renderApps(apps);
@@ -269,25 +286,40 @@
     async function changeStatus(id, newStatus) {
       const idStr = String(id);
 
-      // 1. Uppdatera i Supabase om inte rent lokalt ID
+      // 1. Uppdatera via vår server (/api/applications) med direkt-Supabase som reserv
       if (!idStr.startsWith('local_')) {
+        let updated = false;
         try {
-          await fetch(`${SUPABASE_URL}/rest/v1/applications?id=eq.${encodeURIComponent(idStr)}`, {
+          const res = await fetch(`/api/applications/${encodeURIComponent(idStr)}`, {
             method: 'PATCH',
             headers: {
-              'apikey': SUPABASE_KEY,
-              'Authorization': `Bearer ${SUPABASE_KEY}`,
               'Content-Type': 'application/json',
-              'Prefer': 'return=representation'
+              'Authorization': `Bearer ${currentAuth}`
             },
             body: JSON.stringify({ status: newStatus })
           });
-        } catch (e) {
-          console.warn('Status update error:', e);
+          if (res.ok) updated = true;
+        } catch (e) {}
+
+        if (!updated) {
+          try {
+            await fetch(`${SUPABASE_URL}/rest/v1/applications?id=eq.${encodeURIComponent(idStr)}`, {
+              method: 'PATCH',
+              headers: {
+                'apikey': SUPABASE_KEY,
+                'Authorization': `Bearer ${SUPABASE_KEY}`,
+                'Content-Type': 'application/json',
+                'Prefer': 'return=representation'
+              },
+              body: JSON.stringify({ status: newStatus })
+            });
+          } catch (e) {
+            console.warn('Status update error:', e);
+          }
         }
       }
 
-      // 2. Uppdatera även i localStorage så lokala ansökningar funkar direkt
+      // 2. Uppdatera även i localStorage
       const localApps = getLocalApps();
       const target = localApps.find(a => String(a.id) === idStr);
       if (target) {
@@ -302,18 +334,29 @@
       if (!confirm('Vill du verkligen ta bort denna ansökan?')) return;
       const idStr = String(id);
 
-      // 1. Ta bort från Supabase om inte rent lokalt ID
+      // 1. Ta bort via vår server (/api/applications) med direkt-Supabase som reserv
       if (!idStr.startsWith('local_')) {
+        let deleted = false;
         try {
-          await fetch(`${SUPABASE_URL}/rest/v1/applications?id=eq.${encodeURIComponent(idStr)}`, {
+          const res = await fetch(`/api/applications/${encodeURIComponent(idStr)}`, {
             method: 'DELETE',
-            headers: {
-              'apikey': SUPABASE_KEY,
-              'Authorization': `Bearer ${SUPABASE_KEY}`
-            }
+            headers: { 'Authorization': `Bearer ${currentAuth}` }
           });
-        } catch (e) {
-          console.warn('Delete error:', e);
+          if (res.ok) deleted = true;
+        } catch (e) {}
+
+        if (!deleted) {
+          try {
+            await fetch(`${SUPABASE_URL}/rest/v1/applications?id=eq.${encodeURIComponent(idStr)}`, {
+              method: 'DELETE',
+              headers: {
+                'apikey': SUPABASE_KEY,
+                'Authorization': `Bearer ${SUPABASE_KEY}`
+              }
+            });
+          } catch (e) {
+            console.warn('Delete error:', e);
+          }
         }
       }
 

@@ -765,6 +765,8 @@
             <textarea id="appMotivation" rows="3" required placeholder="Berätta gärna kort om dig själv och vad du söker i en vuxenklubb..." class="w-full px-4 py-3 rounded-xl bg-white border border-[#EBCAD5] text-xs focus:outline-none focus:border-[#C88497] transition-colors"></textarea>
           </div>
 
+          <p id="applyErrorMsg" class="hidden text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-4 py-3 text-center"></p>
+
           <button type="submit" id="submitBtn" class="w-full py-4 rounded-xl btn-dusty-rose text-xs font-semibold uppercase tracking-widest">
             Skicka ansökan ✨
           </button>
@@ -893,12 +895,7 @@
         const twelveHours = 12 * 60 * 60 * 1000;
         if (Date.now() - lastPing > twelveHours) {
           localStorage.setItem('ice_pearls_sb_ping', String(Date.now()));
-          fetch(`${SUPABASE_URL}/rest/v1/applications?select=id&limit=1`, {
-            headers: {
-              'apikey': SUPABASE_KEY,
-              'Authorization': `Bearer ${SUPABASE_KEY}`
-            }
-          }).catch(() => {});
+          fetch('/api/keepalive').catch(() => {});
         }
       } catch (e) {}
     })();
@@ -914,50 +911,76 @@
       const payload = { ssoName, discord, age, level, motivation };
 
       const submitBtn = document.getElementById('submitBtn');
+      const errorEl = document.getElementById('applyErrorMsg');
+      if (errorEl) errorEl.classList.add('hidden');
       submitBtn.disabled = true;
       submitBtn.innerText = 'Skickar...';
 
-      // 1. Spara direkt till Supabase molndatabas
-      try {
-        await fetch(`${SUPABASE_URL}/rest/v1/applications`, {
-          method: 'POST',
-          headers: {
-            'apikey': SUPABASE_KEY,
-            'Authorization': `Bearer ${SUPABASE_KEY}`,
-            'Content-Type': 'application/json',
-            'Prefer': 'return=representation'
-          },
-          body: JSON.stringify({
-            sso_name: ssoName,
-            discord: discord,
-            age: age,
-            level: level,
-            motivation: motivation,
-            status: 'Ny'
-          })
-        });
-      } catch (err) {
-        console.warn('Supabase anslutningsfel:', err);
-      }
+      let savedToCloud = false;
 
-      // 2. Skicka till serverless API som backup
+      // 1. Skicka via vår egen server (/api/apply) – blockeras aldrig av mobilwebbläsare eller adblockers
       try {
-        await fetch('/api/apply', {
+        const apiRes = await fetch('/api/apply', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
-      } catch (err) {}
+        if (apiRes.ok) {
+          savedToCloud = true;
+        }
+      } catch (err) {
+        console.warn('API-anrop misslyckades, provar Supabase direkt:', err);
+      }
 
-      // 3. Spara lokalt i webbläsaren som backup
-      let apps = JSON.parse(localStorage.getItem('ice_pearls_applications') || '[]');
-      apps.unshift({
-        id: 'local_' + Date.now(),
-        submittedAt: new Date().toLocaleDateString('sv-SE') + ' ' + new Date().toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' }),
-        ...payload,
-        status: 'Ny'
-      });
-      localStorage.setItem('ice_pearls_applications', JSON.stringify(apps));
+      // 2. Reservväg: direkt till Supabase om /api/apply inte svarade
+      if (!savedToCloud) {
+        try {
+          const sbRes = await fetch(`${SUPABASE_URL}/rest/v1/applications`, {
+            method: 'POST',
+            headers: {
+              'apikey': SUPABASE_KEY,
+              'Authorization': `Bearer ${SUPABASE_KEY}`,
+              'Content-Type': 'application/json',
+              'Prefer': 'return=representation'
+            },
+            body: JSON.stringify({
+              sso_name: ssoName,
+              discord: discord,
+              age: age,
+              level: level,
+              motivation: motivation,
+              status: 'Ny'
+            })
+          });
+          if (sbRes.ok) {
+            savedToCloud = true;
+          }
+        } catch (err) {
+          console.warn('Supabase anslutningsfel:', err);
+        }
+      }
+
+      if (!savedToCloud) {
+        if (errorEl) {
+          errorEl.innerText = 'Kunde tyvärr inte skicka ansökan just nu. Försök gärna igen om en liten stund eller skriv till oss i spelet / på Facebook!';
+          errorEl.classList.remove('hidden');
+        }
+        submitBtn.disabled = false;
+        submitBtn.innerText = 'Skicka ansökan ✨';
+        return;
+      }
+
+      // 3. Spara lokalt som extra kopia
+      try {
+        let apps = JSON.parse(localStorage.getItem('ice_pearls_applications') || '[]');
+        apps.unshift({
+          id: 'local_' + Date.now(),
+          submittedAt: new Date().toLocaleDateString('sv-SE') + ' ' + new Date().toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' }),
+          ...payload,
+          status: 'Ny'
+        });
+        localStorage.setItem('ice_pearls_applications', JSON.stringify(apps));
+      } catch (err) {}
 
       document.getElementById('applicationForm').classList.add('hidden');
       document.getElementById('thankYouMessage').classList.remove('hidden');
