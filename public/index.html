@@ -183,7 +183,17 @@
 
   <!-- Hero-sektion -->
   <section class="relative overflow-hidden pt-14 pb-20 px-6">
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-gradient-to-tr from-[#FFE8F0] via-[#FFF9FA] to-[#FFF0F5] rounded-full blur-3xl -z-10 opacity-70"></div>
+    <!-- Diskret drömsk bakgrundsvideo med springande hästar i dimma (låg opacity) -->
+    <div class="absolute inset-x-0 top-0 h-[560px] md:h-[680px] overflow-hidden pointer-events-none -z-20" aria-hidden="true">
+      <video id="heroHorseVideo" autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover object-center opacity-[0.18] mix-blend-multiply scale-105">
+        <source src="videos/hero-horses.mp4" type="video/mp4">
+      </video>
+      <!-- Mjuk pärlvit & gammelrosa slöja så videon smälter ut sömlöst i bakgrunden -->
+      <div class="absolute inset-0 bg-gradient-to-b from-[#FAF7F7]/50 via-[#FDF5F7]/20 to-[#FAF7F7]"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#FAF7F7]/65 via-transparent to-[#FAF7F7]/65"></div>
+    </div>
+
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-gradient-to-tr from-[#FFE8F0] via-[#FFF9FA] to-[#FFF0F5] rounded-full blur-3xl -z-10 opacity-45"></div>
     
     <div class="max-w-4xl mx-auto text-center">
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full pearl-badge text-xs font-medium tracking-widest uppercase text-[#885A6C] mb-8">
@@ -876,6 +886,15 @@
   </div>
 
   <script>
+    // ================= DRÖMSK SLOW-MOTION PÅ BAKGRUNDSVIDEON =================
+    const heroVideo = document.getElementById('heroHorseVideo');
+    if (heroVideo) {
+      heroVideo.playbackRate = 0.78;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        heroVideo.pause();
+      }
+    }
+
     // ================= MOBILMENY =================
     function toggleMobileMenu() {
       const menu = document.getElementById('mobileMenu');
