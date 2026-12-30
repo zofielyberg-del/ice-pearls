@@ -225,15 +225,14 @@
         </a>
       </div>
 
-      <!-- Hero Bild-ram: I klubboutfit -->
-      <div class="reveal relative max-w-3xl mx-auto rounded-3xl p-2.5 bg-white border border-[#EED2DC] shadow-xl mb-12 overflow-hidden group cursor-pointer" onclick="openGalleryLightbox('images/fotoevent-3.jpg', 'fotoevent')">
-        <img src="images/fotoevent-3.jpg" alt="Ice Pearls i gammelrosa klubboutfit på vita skimlar" class="w-full h-72 md:h-[26rem] object-cover object-[center_28%] rounded-2xl group-hover:scale-[1.01] transition-transform duration-500">
+      <!-- Hero Bild-ram -->
+      <div class="reveal relative max-w-3xl mx-auto rounded-3xl p-2.5 bg-white border border-[#EED2DC] shadow-xl mb-12 overflow-hidden group cursor-pointer" onclick="openGalleryLightbox('images/fotoevent-3.png', 'fotoevent')">
+        <img src="images/fotoevent-3.png" alt="Ice Pearls på vita skimlar" class="w-full h-72 md:h-[26rem] object-cover object-[center_28%] rounded-2xl group-hover:scale-[1.01] transition-transform duration-500">
         <div class="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-white/90 backdrop-blur-md border border-[#EBC6D2] flex items-center justify-between gap-3">
           <div class="text-left">
-            <span class="text-[10px] uppercase tracking-widest font-semibold text-[#A26C81] block">Ice Pearls • Klubboutfit</span>
+            <span class="text-[10px] uppercase tracking-widest font-semibold text-[#A26C81] block">Ice Pearls</span>
             <span class="font-serif-elegant text-lg md:text-xl font-bold text-[#453039]">Elegans, gemenskap &amp; glädje</span>
           </div>
-          <span class="px-3 py-1 rounded-full bg-[#FBECEF] text-[#8C5267] text-xs font-medium shrink-0">❄️ Airstar</span>
         </div>
       </div>
 
@@ -269,7 +268,7 @@
 
   <!-- BILDGALLERI / BILDSPEL -->
   <section id="galleri" class="py-20 px-6 bg-gradient-to-b from-[#FAF7F7] via-[#FDF5F7] to-[#FAF7F7]">
-    <div class="max-w-5xl mx-auto">
+    <div class="max-w-4xl mx-auto">
       <div class="reveal text-center mb-10">
         <span class="text-xs uppercase tracking-[0.25em] text-[#A87185] font-semibold">Våra Stunder</span>
         <h2 class="font-serif-elegant text-4xl md:text-5xl font-light text-[#3D2931] mt-2">Gemenskap &amp; Minnen</h2>
@@ -291,8 +290,8 @@
 
       <!-- BILDSPEL -->
       <div id="slideshowContainer" class="reveal pearl-card p-2.5 md:p-3.5 rounded-3xl bg-white border border-[#EED3DC] shadow-[0_18px_45px_-20px_rgba(162,108,129,0.35)]">
-        <div id="slideshowStage" class="relative overflow-hidden rounded-2xl aspect-[16/10] bg-[#F6EEF1] select-none group">
-          <img id="slideshowImg" src="images/fotoevent-6.jpg" alt="Ice Pearls" class="w-full h-full object-cover object-[center_26%] transition-opacity duration-300 cursor-pointer" onclick="openCurrentSlideLightbox()">
+        <div id="slideshowStage" class="relative overflow-hidden rounded-2xl aspect-[17/10] bg-[#F6EEF1] select-none group">
+          <img id="slideshowImg" src="images/fotoevent-6.png" alt="Ice Pearls" class="w-full h-full object-cover object-[center_26%] transition-opacity duration-300 cursor-pointer" onclick="openCurrentSlideLightbox()">
 
           <!-- Diskret räknare + paus/spela uppe till höger -->
           <div class="absolute top-3 right-3 flex items-center gap-1.5 z-10">
@@ -946,12 +945,12 @@
     // ================= BILDSPEL & BLÄDDERBAR LIGHTBOX =================
     const GALLERY_SETS = {
       fotoevent: [
-        { src: 'images/fotoevent-6.jpg', pos: 'center 26%' },
-        { src: 'images/fotoevent-1.jpg', pos: 'center 24%' },
-        { src: 'images/fotoevent-4.jpg', pos: 'center center' },
-        { src: 'images/fotoevent-3.jpg', pos: 'center 28%' },
-        { src: 'images/fotoevent-7.jpg', pos: 'center 22%' },
-        { src: 'images/fotoevent-5.jpg', pos: 'center 35%' }
+        { src: 'images/fotoevent-6.png', pos: 'center 26%' },
+        { src: 'images/fotoevent-1.png', pos: 'center 24%' },
+        { src: 'images/fotoevent-4.png', pos: 'center center' },
+        { src: 'images/fotoevent-3.png', pos: 'center 28%' },
+        { src: 'images/fotoevent-7.png', pos: 'center 22%' },
+        { src: 'images/fotoevent-5.png', pos: 'center 35%' }
       ],
       older: [
         { src: 'images/gallery-5.jpg', pos: 'center center' },
