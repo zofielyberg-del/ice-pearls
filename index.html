@@ -225,15 +225,15 @@
         </a>
       </div>
 
-      <!-- Hero Bild-ram: Rosa picknick & häng -->
-      <div class="reveal relative max-w-3xl mx-auto rounded-3xl p-2.5 bg-white border border-[#EED2DC] shadow-xl mb-12 overflow-hidden group">
-        <img src="images/gallery-3.jpg" alt="Ice Pearls gemensam picknick på Jorvik" class="w-full h-72 md:h-96 object-cover rounded-2xl group-hover:scale-[1.01] transition-transform duration-500">
-        <div class="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-white/90 backdrop-blur-md border border-[#EBC6D2] flex items-center justify-between">
+      <!-- Hero Bild-ram: Fotoevent i klubboutfit -->
+      <div class="reveal relative max-w-3xl mx-auto rounded-3xl p-2.5 bg-white border border-[#EED2DC] shadow-xl mb-12 overflow-hidden group cursor-pointer" onclick="openGalleryLightbox('images/fotoevent-2.jpg', 'fotoevent')">
+        <img src="images/fotoevent-2.jpg" alt="Ice Pearls fotoevent i gammelrosa klubboutfit på vita skimlar" class="w-full h-72 md:h-[26rem] object-cover object-[center_38%] rounded-2xl group-hover:scale-[1.01] transition-transform duration-500">
+        <div class="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-white/90 backdrop-blur-md border border-[#EBC6D2] flex items-center justify-between gap-3">
           <div class="text-left">
-            <span class="text-[10px] uppercase tracking-widest font-semibold text-[#A26C81] block">Gemenskap & Fika</span>
-            <span class="font-serif-elegant text-lg md:text-xl font-bold text-[#453039]">Avslappnade stunder tillsammans</span>
+            <span class="text-[10px] uppercase tracking-widest font-semibold text-[#A26C81] block">Ice Pearls • Klubboutfit</span>
+            <span class="font-serif-elegant text-lg md:text-xl font-bold text-[#453039]">Elegans, gemenskap &amp; glädje</span>
           </div>
-          <span class="px-3 py-1 rounded-full bg-[#FBECEF] text-[#8C5267] text-xs font-medium">100% Mys</span>
+          <span class="px-3 py-1 rounded-full bg-[#FBECEF] text-[#8C5267] text-xs font-medium shrink-0">❄️ Fotoevent</span>
         </div>
       </div>
 
@@ -270,19 +270,155 @@
   <!-- BILDGALLERI / VÅRA STUNDER -->
   <section id="galleri" class="py-20 px-6 bg-gradient-to-b from-[#FAF7F7] via-[#FDF5F7] to-[#FAF7F7]">
     <div class="max-w-6xl mx-auto">
-      <div class="reveal text-center mb-14">
+      <div class="reveal text-center mb-10">
         <span class="text-xs uppercase tracking-[0.25em] text-[#A87185] font-semibold">Våra Stunder</span>
-        <h2 class="font-serif-elegant text-4xl md:text-5xl font-light text-[#3D2931] mt-2">Gemenskap & Minnen</h2>
+        <h2 class="font-serif-elegant text-4xl md:text-5xl font-light text-[#3D2931] mt-2">Gemenskap &amp; Minnen</h2>
         <div class="w-12 h-[1px] bg-[#D696A9] mx-auto mt-4"></div>
-        <p class="text-sm text-[#7D6772] mt-3 max-w-lg mx-auto">Från mysiga picknickar och danskvällar till långritter i Jorviks magiska världar.</p>
+        <p class="text-sm text-[#7D6772] mt-3 max-w-xl mx-auto">Från vårt vinterfotoevent i gammelrosa klubboutfit till mysiga picknickar, danskvällar och långritter i Jorvik.</p>
+
+        <!-- Galleriflikar -->
+        <div class="mt-7 inline-flex flex-wrap items-center justify-center gap-2 p-1.5 rounded-full bg-white/85 backdrop-blur-md border border-[#EED3DC] shadow-sm" role="tablist" aria-label="Välj bildkategori">
+          <button id="tab-fotoevent" type="button" role="tab" aria-selected="true" onclick="setGalleryTab('fotoevent')" class="px-5 py-2 rounded-full text-xs font-semibold tracking-wide transition-all bg-gradient-to-r from-[#D99CAB] to-[#C47E91] text-white shadow-sm">
+            ❄️ Fotoevent
+          </button>
+          <button id="tab-older" type="button" role="tab" aria-selected="false" onclick="setGalleryTab('older')" class="px-5 py-2 rounded-full text-xs font-semibold tracking-wide transition-all text-[#6E5360] hover:bg-[#FDF3F6]">
+            🤍 Tidigare stunder
+          </button>
+          <button id="tab-all" type="button" role="tab" aria-selected="false" onclick="setGalleryTab('all')" class="px-5 py-2 rounded-full text-xs font-semibold tracking-wide transition-all text-[#6E5360] hover:bg-[#FDF3F6]">
+            ✨ Visa alla (15)
+          </button>
+        </div>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-6">
-        
+      <!-- FOTOEVENT — FÖRSTA INTRYCK (8 nya bilder i editorial-layout) -->
+      <div id="galleryFotoevent" class="grid md:grid-cols-6 gap-5">
+
+        <!-- Rad 1: Stor välkomstbild (full bredd) -->
+        <div class="reveal md:col-span-6 photo-card pearl-card p-3 rounded-3xl bg-white border border-[#EED3DC] overflow-hidden group">
+          <div class="overflow-hidden rounded-2xl relative aspect-[16/10] md:aspect-[21/10]">
+            <img src="images/fotoevent-6.jpg" alt="Fem medlemmar i Ice Pearls vinkar i gammelrosa klubboutfit" class="w-full h-full object-cover object-[center_26%] group-hover:scale-105 transition-transform duration-500 cursor-pointer" onclick="openGalleryLightbox('images/fotoevent-6.jpg', 'fotoevent')">
+            <div class="absolute bottom-3 left-3 px-3.5 py-1 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-medium">
+              👋 Välkommen till gänget
+            </div>
+          </div>
+          <div class="p-3">
+            <h4 class="font-serif-elegant text-xl md:text-2xl font-bold text-[#453039]">Hej från Ice Pearls!</h4>
+            <p class="text-xs text-[#7A636E] mt-1">Vårt fotoevent i vinterljus — matchande gammelrosa klubboutfit, glada leenden och avslappnad gemenskap.</p>
+          </div>
+        </div>
+
+        <!-- Rad 2: Två breda bilder bredvid varandra -->
+        <div class="reveal md:col-span-3 photo-card pearl-card p-3 rounded-3xl bg-white border border-[#EED3DC] overflow-hidden group">
+          <div class="overflow-hidden rounded-2xl relative aspect-[16/10]">
+            <img src="images/fotoevent-1.jpg" alt="Ryttare i Ice Pearls framför sina vita skimlar vid snötäckt staket" class="w-full h-full object-cover object-[center_24%] group-hover:scale-105 transition-transform duration-500 cursor-pointer" onclick="openGalleryLightbox('images/fotoevent-1.jpg', 'fotoevent')">
+            <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-medium">
+              🐴 Våra skimlar
+            </div>
+          </div>
+          <div class="p-3">
+            <h4 class="font-serif-elegant text-xl font-bold text-[#453039]">Framför våra skimlar</h4>
+            <p class="text-xs text-[#7A636E] mt-1">Tidlös elegans i gammelrosa och pärlvitt tillsammans med våra fyrbenta vänner i snön.</p>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-1 md:col-span-3 photo-card pearl-card p-3 rounded-3xl bg-white border border-[#EED3DC] overflow-hidden group">
+          <div class="overflow-hidden rounded-2xl relative aspect-[16/10]">
+            <img src="images/fotoevent-4.jpg" alt="Ice Pearls rider i sidoprofil med gammelrosa hoppschabrak" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 cursor-pointer" onclick="openGalleryLightbox('images/fotoevent-4.jpg', 'fotoevent')">
+            <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-medium">
+              ✨ Detaljer i rörelse
+            </div>
+          </div>
+          <div class="p-3">
+            <h4 class="font-serif-elegant text-xl font-bold text-[#453039]">Gammelrosa elegans i ritt</h4>
+            <p class="text-xs text-[#7A636E] mt-1">Hoppjacka och schabrak i världsklass — vår klubboutfit i full prakt ute på ridbanan.</p>
+          </div>
+        </div>
+
+        <!-- Rad 3: Tre stilrena porträtt/närbilder -->
+        <div class="reveal md:col-span-2 photo-card pearl-card p-3 rounded-3xl bg-white border border-[#EED3DC] overflow-hidden group">
+          <div class="overflow-hidden rounded-2xl relative aspect-[4/3]">
+            <img src="images/fotoevent-3.jpg" alt="Fem ryttare i V-formation i vinterljus" class="w-full h-full object-cover object-[center_28%] group-hover:scale-105 transition-transform duration-500 cursor-pointer" onclick="openGalleryLightbox('images/fotoevent-3.jpg', 'fotoevent')">
+            <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-medium">
+              ❄️ V-formation
+            </div>
+          </div>
+          <div class="p-3">
+            <h4 class="font-serif-elegant text-lg font-bold text-[#453039]">V-formation i vinterljus</h4>
+            <p class="text-xs text-[#7A636E] mt-1">Samspelta och stilrena på rad under klar vinterhimmel.</p>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-1 md:col-span-2 photo-card pearl-card p-3 rounded-3xl bg-white border border-[#EED3DC] overflow-hidden group">
+          <div class="overflow-hidden rounded-2xl relative aspect-[4/3]">
+            <img src="images/fotoevent-7.jpg" alt="Tre medlemmar framför sina vita skimlar i snön" class="w-full h-full object-cover object-[center_22%] group-hover:scale-105 transition-transform duration-500 cursor-pointer" onclick="openGalleryLightbox('images/fotoevent-7.jpg', 'fotoevent')">
+            <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-medium">
+              🤍 Vänskap
+            </div>
+          </div>
+          <div class="p-3">
+            <h4 class="font-serif-elegant text-lg font-bold text-[#453039]">Pärlglans &amp; vänskap</h4>
+            <p class="text-xs text-[#7A636E] mt-1">Närbild med skratt, värme och äkta klubbkänsla.</p>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-2 md:col-span-2 photo-card pearl-card p-3 rounded-3xl bg-white border border-[#EED3DC] overflow-hidden group">
+          <div class="overflow-hidden rounded-2xl relative aspect-[4/3]">
+            <img src="images/fotoevent-8.jpg" alt="Medlemmar med skimmel som lyfter frambenet i snön" class="w-full h-full object-cover object-[center_22%] group-hover:scale-105 transition-transform duration-500 cursor-pointer" onclick="openGalleryLightbox('images/fotoevent-8.jpg', 'fotoevent')">
+            <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-medium">
+              ✨ Stil &amp; charm
+            </div>
+          </div>
+          <div class="p-3">
+            <h4 class="font-serif-elegant text-lg font-bold text-[#453039]">Stil i varje steg</h4>
+            <p class="text-xs text-[#7A636E] mt-1">Även hästarna ställde gärna upp framför kameran.</p>
+          </div>
+        </div>
+
+        <!-- Rad 4: Två mäktiga formationsbilder som avslutar fotoeventet -->
+        <div class="reveal md:col-span-3 photo-card pearl-card p-3 rounded-3xl bg-white border border-[#EED3DC] overflow-hidden group">
+          <div class="overflow-hidden rounded-2xl relative aspect-[16/10]">
+            <img src="images/fotoevent-2.jpg" alt="Fem ryttare i helbild i symmetrisk V-formation på vita skimlar" class="w-full h-full object-cover object-[center_38%] group-hover:scale-105 transition-transform duration-500 cursor-pointer" onclick="openGalleryLightbox('images/fotoevent-2.jpg', 'fotoevent')">
+            <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-medium">
+              ❄️ Helbild i snön
+            </div>
+          </div>
+          <div class="p-3">
+            <h4 class="font-serif-elegant text-xl font-bold text-[#453039]">Perfekt formation</h4>
+            <p class="text-xs text-[#7A636E] mt-1">Alla fem på rad i gammelrosa och vitt — en riktig Ice Pearls-klassiker.</p>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-1 md:col-span-3 photo-card pearl-card p-3 rounded-3xl bg-white border border-[#EED3DC] overflow-hidden group">
+          <div class="overflow-hidden rounded-2xl relative aspect-[16/10]">
+            <img src="images/fotoevent-5.jpg" alt="Fem ryttare sedda bakifrån i V-formation mot snötäckt slott" class="w-full h-full object-cover object-[center_35%] group-hover:scale-105 transition-transform duration-500 cursor-pointer" onclick="openGalleryLightbox('images/fotoevent-5.jpg', 'fotoevent')">
+            <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-medium">
+              🏰 Vinterhorisont
+            </div>
+          </div>
+          <div class="p-3">
+            <h4 class="font-serif-elegant text-xl font-bold text-[#453039]">Mot nya äventyr</h4>
+            <p class="text-xs text-[#7A636E] mt-1">Tillsammans ut mot Jorviks snötäckta vyer, helt utan krav och i vår egen takt.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- AVDELARE VID "VISA ALLA" -->
+      <div id="olderDivider" class="hidden my-14 text-center">
+        <div class="flex items-center justify-center gap-4">
+          <div class="h-[1px] w-16 bg-[#E5BCC9]"></div>
+          <span class="text-xs uppercase tracking-[0.22em] text-[#A87185] font-semibold">🤍 Tidigare stunder &amp; minnen</span>
+          <div class="h-[1px] w-16 bg-[#E5BCC9]"></div>
+        </div>
+      </div>
+
+      <!-- TIDIGARE STUNDER (7 äldre bilder, nedflyttade under egen flik) -->
+      <div id="galleryOlder" class="hidden grid md:grid-cols-2 gap-6">
+
         <!-- Framhävd Vinterbild (full bredd) -->
         <div class="reveal md:col-span-2 photo-card pearl-card p-3 rounded-3xl bg-white border border-[#EED3DC] overflow-hidden group">
           <div class="overflow-hidden rounded-2xl relative aspect-[16/9] md:aspect-[21/10]">
-            <img src="images/gallery-5.jpg" alt="Vinterritt med Ice Pearls i snön" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 cursor-pointer" onclick="openLightbox('images/gallery-5.jpg', 'Vinterritt med Ice Pearls')">
+            <img src="images/gallery-5.jpg" alt="Vinterritt med Ice Pearls i snön" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 cursor-pointer" onclick="openGalleryLightbox('images/gallery-5.jpg', 'older')">
             <div class="absolute bottom-3 left-3 px-3.5 py-1 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-medium">
               ❄️ Vinterritt med gänget
             </div>
@@ -296,9 +432,9 @@
         <!-- Bild 6: Vinterbyn & Älg -->
         <div class="reveal photo-card pearl-card p-3 rounded-3xl bg-white border border-[#EED3DC] overflow-hidden group">
           <div class="overflow-hidden rounded-2xl relative aspect-[16/10]">
-            <img src="images/gallery-6.jpg" alt="Vinteräventyr med älg under norrskenet" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" onclick="openLightbox('images/gallery-6.jpg', 'Vinteräventyr under norrskenet')">
+            <img src="images/gallery-6.jpg" alt="Vinteräventyr med älg under norrskenet" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" onclick="openGalleryLightbox('images/gallery-6.jpg', 'older')">
             <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-medium">
-              🦌 Vinterbyn & Norrsken
+              🦌 Vinterbyn &amp; Norrsken
             </div>
           </div>
           <div class="p-3">
@@ -310,13 +446,13 @@
         <!-- Bild 7: Mästerskap / Champ -->
         <div class="reveal reveal-delay-1 photo-card pearl-card p-3 rounded-3xl bg-white border border-[#EED3DC] overflow-hidden group">
           <div class="overflow-hidden rounded-2xl relative aspect-[16/10]">
-            <img src="images/gallery-7.jpg" alt="Samling inför mästerskap" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" onclick="openLightbox('images/gallery-7.jpg', 'Champ tillsammans')">
+            <img src="images/gallery-7.jpg" alt="Samling inför mästerskap" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" onclick="openGalleryLightbox('images/gallery-7.jpg', 'older')">
             <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-medium">
               🏁 Champ med gänget
             </div>
           </div>
           <div class="p-3">
-            <h4 class="font-serif-elegant text-xl font-bold text-[#453039]">Mästerskap & Hejarop</h4>
+            <h4 class="font-serif-elegant text-xl font-bold text-[#453039]">Mästerskap &amp; Hejarop</h4>
             <p class="text-xs text-[#7A636E] mt-1">Vi samlas inför champ för skojs skull, peppar varandra och njuter av tävlingsstämningen!</p>
           </div>
         </div>
@@ -324,7 +460,7 @@
         <!-- Bild 1: Pandoria Ritt -->
         <div class="reveal photo-card pearl-card p-3 rounded-3xl bg-white border border-[#EED3DC] overflow-hidden group">
           <div class="overflow-hidden rounded-2xl relative aspect-[16/10]">
-            <img src="images/gallery-1.jpg" alt="Långritt i Pandoria" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" onclick="openLightbox('images/gallery-1.jpg', 'Äventyrsritt i Pandoria')">
+            <img src="images/gallery-1.jpg" alt="Långritt i Pandoria" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" onclick="openGalleryLightbox('images/gallery-1.jpg', 'older')">
             <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-medium">
               ❄️ Äventyrsritt i Pandoria
             </div>
@@ -338,9 +474,9 @@
         <!-- Bild 2: Rosa Picknick -->
         <div class="reveal reveal-delay-1 photo-card pearl-card p-3 rounded-3xl bg-white border border-[#EED3DC] overflow-hidden group">
           <div class="overflow-hidden rounded-2xl relative aspect-[16/10]">
-            <img src="images/gallery-3.jpg" alt="Fika och picknick i det gröna" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" onclick="openLightbox('images/gallery-3.jpg', 'Rosa fika och picknick')">
+            <img src="images/gallery-3.jpg" alt="Fika och picknick i det gröna" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" onclick="openGalleryLightbox('images/gallery-3.jpg', 'older')">
             <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-medium">
-              🍰 Rosa Picknick & Fika
+              🍰 Rosa Picknick &amp; Fika
             </div>
           </div>
           <div class="p-3">
@@ -352,9 +488,9 @@
         <!-- Bild 3: Lek & Skoj i Paviljongen -->
         <div class="reveal photo-card pearl-card p-3 rounded-3xl bg-white border border-[#EED3DC] overflow-hidden group">
           <div class="overflow-hidden rounded-2xl relative aspect-[16/10]">
-            <img src="images/gallery-2.jpg" alt="Lekfull samling i paviljongen" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" onclick="openLightbox('images/gallery-2.jpg', 'Lekfull samling i paviljongen')">
+            <img src="images/gallery-2.jpg" alt="Lekfull samling i paviljongen" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" onclick="openGalleryLightbox('images/gallery-2.jpg', 'older')">
             <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-medium">
-              🎠 Skoj & Skratt
+              🎠 Skoj &amp; Skratt
             </div>
           </div>
           <div class="p-3">
@@ -366,7 +502,7 @@
         <!-- Bild 4: Dans & Fest -->
         <div class="reveal reveal-delay-1 photo-card pearl-card p-3 rounded-3xl bg-white border border-[#EED3DC] overflow-hidden group">
           <div class="overflow-hidden rounded-2xl relative aspect-[16/10]">
-            <img src="images/gallery-4.png" alt="Dansgolv och fest" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" onclick="openLightbox('images/gallery-4.png', 'Fest på dansgolvet')">
+            <img src="images/gallery-4.png" alt="Dansgolv och fest" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" onclick="openGalleryLightbox('images/gallery-4.png', 'older')">
             <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-medium">
               🪩 Danskväll
             </div>
@@ -917,14 +1053,23 @@
   </button>
 
   <!-- ==================== LIGHTBOX MODAL FÖR BILDER ==================== -->
-  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4 cursor-pointer" onclick="closeLightbox()">
-    <div class="max-w-4xl max-h-[90vh] relative" onclick="event.stopPropagation()">
-      <button onclick="closeLightbox()" class="absolute -top-12 right-0 text-white text-2xl hover:text-pink-200">
-        ✕ Stäng
-      </button>
-      <img id="lightboxImg" src="" alt="Förstoring" class="max-w-full max-h-[85vh] rounded-2xl shadow-2xl border border-white/20">
-      <p id="lightboxCaption" class="text-center text-white text-xs mt-3 font-medium tracking-wider"></p>
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4 cursor-pointer" onclick="closeLightbox()">
+    <button id="lightboxPrev" type="button" onclick="event.stopPropagation(); stepLightbox(-1)" aria-label="Föregående bild" class="hidden fixed left-3 md:left-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 md:w-12 md:h-12 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/25 backdrop-blur-md flex items-center justify-center text-2xl transition-all">
+      ‹
+    </button>
+    <div class="max-w-4xl max-h-[90vh] relative flex flex-col items-center" onclick="event.stopPropagation()">
+      <div class="w-full flex items-center justify-between mb-3 px-1">
+        <span id="lightboxCounter" class="hidden px-3 py-1 rounded-full bg-white/15 text-white/90 text-xs font-medium tracking-wider"></span>
+        <button type="button" onclick="closeLightbox()" class="ml-auto text-white/90 text-sm md:text-base hover:text-pink-200 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 transition-all">
+          ✕ Stäng
+        </button>
+      </div>
+      <img id="lightboxImg" src="" alt="Förstoring" class="max-w-full max-h-[78vh] rounded-2xl shadow-2xl border border-white/20">
+      <p id="lightboxCaption" class="text-center text-white text-xs md:text-sm mt-3 font-medium tracking-wider"></p>
     </div>
+    <button id="lightboxNext" type="button" onclick="event.stopPropagation(); stepLightbox(1)" aria-label="Nästa bild" class="hidden fixed right-3 md:right-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 md:w-12 md:h-12 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/25 backdrop-blur-md flex items-center justify-center text-2xl transition-all">
+      ›
+    </button>
   </div>
 
   <script>
@@ -992,15 +1137,110 @@
       if (e.key === 'Escape') {
         closeLightbox();
         closeMobileMenu();
+      } else if (!document.getElementById('lightboxModal').classList.contains('hidden')) {
+        if (e.key === 'ArrowRight') stepLightbox(1);
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
       }
     });
 
-    // ================= LIGHTBOX FÖR BILDER =================
-    function openLightbox(src, caption) {
-      document.getElementById('lightboxImg').src = src;
-      document.getElementById('lightboxCaption').innerText = caption || '';
+    // ================= GALLERIFLIKAR & BLÄDDERBAR LIGHTBOX =================
+    const GALLERY_SETS = {
+      fotoevent: [
+        { src: 'images/fotoevent-6.jpg', caption: 'Hej från Ice Pearls! — Fotoevent i klubboutfit' },
+        { src: 'images/fotoevent-1.jpg', caption: 'Framför våra skimlar — Fotoevent i vinterljus' },
+        { src: 'images/fotoevent-4.jpg', caption: 'Gammelrosa elegans i ritt — Hoppjacka & schabrak i världsklass' },
+        { src: 'images/fotoevent-3.jpg', caption: 'V-formation i vinterljus — Ice Pearls' },
+        { src: 'images/fotoevent-7.jpg', caption: 'Pärlglans & vänskap — Fotoevent' },
+        { src: 'images/fotoevent-8.jpg', caption: 'Stil i varje steg — Ice Pearls på Airstar' },
+        { src: 'images/fotoevent-2.jpg', caption: 'Perfekt formation — Fem ryttare i klubboutfit' },
+        { src: 'images/fotoevent-5.jpg', caption: 'Mot nya äventyr — Vinterhorisonten på Jorvik' }
+      ],
+      older: [
+        { src: 'images/gallery-5.jpg', caption: 'Vinterritt med Ice Pearls' },
+        { src: 'images/gallery-6.jpg', caption: 'Vinteräventyr under norrskenet' },
+        { src: 'images/gallery-7.jpg', caption: 'Champ tillsammans' },
+        { src: 'images/gallery-1.jpg', caption: 'Äventyrsritt i Pandoria' },
+        { src: 'images/gallery-3.jpg', caption: 'Rosa fika och picknick' },
+        { src: 'images/gallery-2.jpg', caption: 'Lekfull samling i paviljongen' },
+        { src: 'images/gallery-4.png', caption: 'Fest på dansgolvet' }
+      ]
+    };
+
+    let currentGalleryTab = 'fotoevent';
+    let lightboxItems = [];
+    let lightboxIndex = -1;
+
+    function setGalleryTab(tab) {
+      currentGalleryTab = tab;
+      const fotoEl = document.getElementById('galleryFotoevent');
+      const olderEl = document.getElementById('galleryOlder');
+      const dividerEl = document.getElementById('olderDivider');
+
+      fotoEl.classList.toggle('hidden', tab === 'older');
+      olderEl.classList.toggle('hidden', tab === 'fotoevent');
+      dividerEl.classList.toggle('hidden', tab !== 'all');
+
+      ['fotoevent', 'older', 'all'].forEach((key) => {
+        const btn = document.getElementById('tab-' + key);
+        const active = key === tab;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.className = active
+          ? 'px-5 py-2 rounded-full text-xs font-semibold tracking-wide transition-all bg-gradient-to-r from-[#D99CAB] to-[#C47E91] text-white shadow-sm'
+          : 'px-5 py-2 rounded-full text-xs font-semibold tracking-wide transition-all text-[#6E5360] hover:bg-[#FDF3F6]';
+      });
+
+      [fotoEl, olderEl].forEach((container) => {
+        if (!container.classList.contains('hidden')) {
+          container.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+        }
+      });
+    }
+
+    function updateLightboxControls() {
+      const hasMultiple = lightboxItems.length > 1 && lightboxIndex >= 0;
+      const prevBtn = document.getElementById('lightboxPrev');
+      const nextBtn = document.getElementById('lightboxNext');
+      const counter = document.getElementById('lightboxCounter');
+      prevBtn.classList.toggle('hidden', !hasMultiple);
+      nextBtn.classList.toggle('hidden', !hasMultiple);
+      counter.classList.toggle('hidden', !hasMultiple);
+      if (hasMultiple) {
+        counter.innerText = (lightboxIndex + 1) + ' / ' + lightboxItems.length;
+      }
+    }
+
+    function openGalleryLightbox(src, sourceSet) {
+      const items = currentGalleryTab === 'all'
+        ? [...GALLERY_SETS.fotoevent, ...GALLERY_SETS.older]
+        : (GALLERY_SETS[sourceSet] || GALLERY_SETS.fotoevent);
+      const idx = items.findIndex((item) => item.src === src);
+      lightboxItems = items;
+      lightboxIndex = idx >= 0 ? idx : 0;
+      const current = lightboxItems[lightboxIndex];
+      document.getElementById('lightboxImg').src = current.src;
+      document.getElementById('lightboxCaption').innerText = current.caption || '';
+      updateLightboxControls();
       document.getElementById('lightboxModal').classList.remove('hidden');
     }
+
+    function stepLightbox(delta) {
+      if (lightboxItems.length <= 1 || lightboxIndex < 0) return;
+      lightboxIndex = (lightboxIndex + delta + lightboxItems.length) % lightboxItems.length;
+      const current = lightboxItems[lightboxIndex];
+      document.getElementById('lightboxImg').src = current.src;
+      document.getElementById('lightboxCaption').innerText = current.caption || '';
+      updateLightboxControls();
+    }
+
+    function openLightbox(src, caption) {
+      lightboxItems = [];
+      lightboxIndex = -1;
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').innerText = caption || '';
+      updateLightboxControls();
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    }
+
     function closeLightbox() {
       document.getElementById('lightboxModal').classList.add('hidden');
     }
